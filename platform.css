@@ -1,0 +1,171 @@
+/* ==========================================================
+   FILTER PAPAN PRODUKSI
+   Nama variabel diawali "--filter-" supaya tidak bentrok
+   dengan variabel di komponen lain (navbar, header, footer, dll).
+   ========================================================== */
+
+:root { /* :root = elemen <html>; variabel di sini bisa dipakai di seluruh halaman lewat var(--nama) */
+
+  /* --- Warna (disamakan dengan navbar, header, kartu, dan alur produksi) --- */
+  --filter-surface: #ffffff;            /* latar kotak filter (putih, sama seperti kartu header & alur produksi) */
+  --filter-border: #dfe2ea;             /* garis tepi kotak filter (abu muda, sama seperti kotak alur produksi) */
+  --filter-text: #1b2748;               /* warna navy: label dan teks (sama seperti kartu "Sudah lunas") */
+  --filter-chip-bg: #eceff4;            /* latar tombol belum dipilih (sama seperti tombol "Endorsement baru" di header) */
+  --filter-chip-border: #9ca3af;        /* garis tepi tombol belum dipilih (abu sedang, sama seperti tombol di header) */
+  --filter-chip-hover: #c9ced6;         /* latar tombol saat kursor di atasnya (sama seperti hover tombol header) */
+  --filter-active-bg: #1b2748;          /* latar tombol terpilih (navy, sama seperti menu "Beranda" yang aktif) */
+  --filter-active-text: #ffffff;        /* teks tombol terpilih (putih) */
+  --filter-focus: #9ca3af;              /* warna cincin fokus untuk pengguna keyboard (sama seperti header) */
+
+  /* --- Bentuk & ukuran --- */
+  --filter-radius-box: 18px;            /* kelengkungan sudut kotak filter */
+  --filter-radius-pill: 999px;          /* nilai besar = bentuk kapsul penuh */
+  --filter-box-padding: 10px 18px;      /* ruang dalam kotak: atas-bawah 10px, kiri-kanan 18px */
+  --filter-chip-padding: 6px 14px;      /* ruang dalam tombol */
+  --filter-select-padding: 6px 34px 6px 14px; /* ruang dalam dropdown (kanan lebih lebar untuk panah) */
+
+  /* --- Jarak --- */
+  --filter-gap-boxes: 16px;             /* jarak antara kotak 1 dan kotak 2 */
+  --filter-gap-groups: 24px;            /* jarak antara grup Platform dan grup Deadline */
+  --filter-gap-items: 8px;              /* jarak antar label dan tombol di dalam satu grup */
+
+  /* --- Teks --- */
+  --filter-font: var(--font-main, "Plus Jakarta Sans", system-ui, sans-serif); /* pakai font global bila ada, jika tidak pakai cadangan */
+  --filter-label-size: 0.85rem;         /* ukuran teks label (Platform, Deadline, Status) */
+  --filter-chip-size: 0.8rem;           /* ukuran teks tombol dan dropdown */
+
+  /* --- Lebar & animasi --- */
+  --filter-max-width: var(--container-max, 1200px); /* lebar maksimum, ikut global.css bila ada */
+  --filter-transition: 0.15s ease;      /* kecepatan animasi perubahan warna */
+}
+
+/* ===== PEMBUNGKUS KEDUA KOTAK ===== */
+.filters {
+  display: flex;                              /* kotak 1 dan 2 berdampingan */
+  align-items: center;                        /* sejajar di tengah secara vertikal */
+  justify-content: space-between;             /* kotak 1 di kiri, kotak 2 di kanan */
+  flex-wrap: wrap;                            /* boleh turun baris jika layar sempit */
+  gap: var(--filter-gap-boxes);               /* jarak antar kotak */
+  max-width: var(--filter-max-width);         /* batasi lebar agar seragam dengan komponen lain */
+  margin: var(--section-gap, 24px) auto 0;    /* rata tengah + jarak dari bagian di atasnya */
+  font-family: var(--filter-font);            /* pakai font dari variabel */
+  color: var(--filter-text);                  /* warna teks default */
+}
+
+/* ===== KOTAK 1 & KOTAK 2: GAYA KOTAK YANG SAMA ===== */
+.filter-bar,
+.filter-status {
+  display: flex;                              /* isi kotak berjajar horizontal */
+  align-items: center;                        /* sejajar di tengah secara vertikal */
+  gap: var(--filter-gap-groups);              /* jarak antar grup di dalam kotak */
+  padding: var(--filter-box-padding);         /* ruang di dalam kotak */
+  background: var(--filter-surface);          /* latar putih */
+  border: 1px solid var(--filter-border);     /* garis tepi tipis */
+  border-radius: var(--filter-radius-box);    /* sudut membulat */
+}
+
+/* ===== KOTAK 1: KHUSUS ===== */
+.filter-bar {
+  flex-wrap: wrap;                            /* grup boleh turun baris jika sempit */
+  flex: 1 1 auto;                             /* kotak 1 mengambil sisa ruang yang ada */
+}
+
+/* ===== KOTAK 2: KHUSUS ===== */
+.filter-status {
+  gap: var(--filter-gap-items);               /* jarak label ke dropdown lebih rapat */
+}
+
+/* ===== SATU GRUP (label + tombol) ===== */
+.filter-group {
+  display: flex;                              /* label dan tombol berjajar */
+  align-items: center;                        /* sejajar di tengah secara vertikal */
+  flex-wrap: wrap;                            /* tombol boleh turun baris jika sempit */
+  gap: var(--filter-gap-items);               /* jarak antar label dan tombol */
+}
+
+/* ===== LABEL (Platform, Deadline, Status) ===== */
+.filter-label {
+  font-size: var(--filter-label-size);        /* ukuran teks label */
+  font-weight: 700;                           /* huruf tebal */
+  color: var(--filter-text);                  /* warna navy */
+}
+
+/* ===== TOMBOL FILTER (chip) ===== */
+.filter-chip {
+  padding: var(--filter-chip-padding);        /* ruang dalam tombol */
+  font-family: inherit;                       /* ikuti font induk (tombol bawaan browser tidak mewarisi font) */
+  font-size: var(--filter-chip-size);         /* ukuran teks tombol */
+  font-weight: 600;                           /* agak tebal */
+  line-height: 1.2;                           /* tinggi baris rapat */
+  color: var(--filter-text);                  /* teks navy saat belum dipilih */
+  background: var(--filter-chip-bg);          /* latar abu muda saat belum dipilih */
+  border: 1px solid var(--filter-chip-border);/* garis tepi abu muda */
+  border-radius: var(--filter-radius-pill);   /* bentuk kapsul */
+  cursor: pointer;                            /* kursor berubah jadi tangan */
+  transition:
+    background-color var(--filter-transition),
+    color var(--filter-transition),
+    border-color var(--filter-transition);    /* animasi halus saat warna berubah */
+}
+
+/* Efek saat kursor di atas tombol yang belum dipilih */
+.filter-chip:hover {
+  background: var(--filter-chip-hover);       /* latar sedikit lebih gelap */
+}
+
+/* Tombol yang sedang dipilih */
+.filter-chip.is-active {
+  background: var(--filter-active-bg);        /* latar navy */
+  border-color: var(--filter-active-bg);      /* garis tepi ikut navy */
+  color: var(--filter-active-text);           /* teks putih */
+}
+
+/* ===== DROPDOWN STATUS ===== */
+.filter-select {
+  appearance: none;                           /* hilangkan tampilan bawaan browser (agar bisa didesain sendiri) */
+  -webkit-appearance: none;                   /* versi untuk Safari/Chrome lama */
+  padding: var(--filter-select-padding);      /* ruang dalam; kanan lebih lebar untuk panah */
+  font-family: inherit;                       /* ikuti font induk */
+  font-size: var(--filter-chip-size);         /* ukuran teks sama dengan tombol */
+  font-weight: 600;                           /* agak tebal */
+  color: var(--filter-text);                  /* teks navy */
+  background-color: var(--filter-chip-bg);    /* latar abu muda, sama seperti tombol */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231b2748' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); /* panah bawah (SVG kecil); warna %231b2748 = #1b2748 (navy) */
+  background-repeat: no-repeat;               /* panah tidak diulang */
+  background-position: right 12px center;     /* panah di kanan, 12px dari tepi, di tengah vertikal */
+  border: 1px solid var(--filter-chip-border);/* garis tepi abu muda */
+  border-radius: var(--filter-radius-pill);   /* bentuk kapsul */
+  cursor: pointer;                            /* kursor berubah jadi tangan */
+}
+
+/* ===== CINCIN FOKUS (navigasi keyboard / aksesibilitas) ===== */
+.filter-chip:focus-visible,
+.filter-select:focus-visible {
+  outline: 3px solid var(--filter-focus);     /* garis tebal berwarna biru muda */
+  outline-offset: 2px;                        /* jarak garis dari tepi elemen */
+}
+
+/* ===== RESPONSIF (layar <= 768px) ===== */
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;                   /* kotak 1 di atas, kotak 2 di bawah */
+    align-items: stretch;                     /* kedua kotak selebar wadah */
+  }
+
+  .filter-bar {
+    flex-direction: column;                   /* grup Platform dan Deadline bertumpuk */
+    align-items: flex-start;                  /* rata kiri */
+    gap: 12px;                                /* jarak antar grup diperkecil */
+  }
+
+  .filter-status {
+    justify-content: space-between;           /* label di kiri, dropdown di kanan */
+  }
+}
+
+/* ===== KURANGI ANIMASI (preferensi pengguna) ===== */
+@media (prefers-reduced-motion: reduce) {
+  .filter-chip {
+    transition: none;                         /* matikan animasi bila pengguna memintanya */
+  }
+}

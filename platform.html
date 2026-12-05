@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- Menandakan dokumen ini memakai standar HTML5 -->
+<html lang="id">
+  <!-- Elemen akar halaman; lang="id" = bahasa Indonesia (membantu SEO & screen reader) -->
+  <head>
+    <!-- Bagian metadata: pengaturan halaman yang tidak tampil di layar -->
+    <meta charset="UTF-8" />
+    <!-- Encoding UTF-8 agar semua karakter tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Membuat layout responsif di layar HP -->
+    <title>Content Planner – Filter Papan Produksi</title>
+    <!-- Judul yang muncul di tab browser -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Mempercepat koneksi ke Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Mempercepat koneksi ke server file font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Memuat font Plus Jakarta Sans (sama dengan komponen lain) -->
+
+    <link rel="stylesheet" href="global.css" />
+    <!-- CSS global: reset, font, warna latar halaman (dimuat lebih dulu) -->
+    <link rel="stylesheet" href="platform.css" />
+    <!-- CSS khusus komponen filter ini -->
+  </head>
+
+  <body>
+    <!-- Seluruh konten yang tampil di layar -->
+
+    <!-- ========================================================= -->
+    <!-- FILTER PAPAN PRODUKSI (bagian bergaris merah no. 1 dan 2) -->
+    <!-- Letakkan tepat di bawah judul "Papan produksi"            -->
+    <!-- ========================================================= -->
+
+    <section class="filters" aria-label="Filter papan produksi">
+      <!-- Pembungkus kedua kotak; aria-label menjelaskan fungsi bagian ini untuk screen reader -->
+
+      <!-- ===== KOTAK 1: FILTER PLATFORM DAN DEADLINE ===== -->
+      <div class="filter-bar" id="filters">
+        <!-- Kotak kiri; id="filters" dipakai JavaScript untuk menemukan area ini -->
+
+        <!-- ----- Grup 1: Platform ----- -->
+        <div
+          class="filter-group"
+          role="group"
+          aria-labelledby="label-platform"
+        >
+          <!-- Satu grup = satu label + tombol-tombolnya; role="group" + aria-labelledby menghubungkan grup dengan labelnya -->
+          <span class="filter-label" id="label-platform">Platform</span>
+          <!-- Teks label grup (tebal) -->
+          <button
+            type="button"
+            class="filter-chip is-active"
+            data-group="platform"
+            data-value="semua"
+            aria-pressed="true"
+          >
+            Semua
+          </button>
+          <!-- Tombol "Semua": is-active = tampil terpilih (navy); data-group/data-value dibaca JS; aria-pressed="true" = status terpilih untuk screen reader -->
+          <button
+            type="button"
+            class="filter-chip"
+            data-group="platform"
+            data-value="tiktok"
+            aria-pressed="false"
+          >
+            TikTok
+          </button>
+          <!-- Tombol filter TikTok (belum terpilih) -->
+          <button
+            type="button"
+            class="filter-chip"
+            data-group="platform"
+            data-value="reels"
+            aria-pressed="false"
+          >
+            Reels
+          </button>
+          <!-- Tombol filter Reels (belum terpilih) -->
+        </div>
+        <!-- Penutup grup Platform -->
+
+        <!-- ----- Grup 2: Deadline ----- -->
+        <div
+          class="filter-group"
+          role="group"
+          aria-labelledby="label-deadline"
+        >
+          <!-- Grup kedua, strukturnya sama dengan grup Platform -->
+          <span class="filter-label" id="label-deadline">Deadline</span>
+          <!-- Teks label grup (tebal) -->
+          <button
+            type="button"
+            class="filter-chip is-active"
+            data-group="deadline"
+            data-value="semua"
+            aria-pressed="true"
+          >
+            Semua
+          </button>
+          <!-- Tombol "Semua" deadline (terpilih secara default) -->
+          <button
+            type="button"
+            class="filter-chip"
+            data-group="deadline"
+            data-value="terlambat"
+            aria-pressed="false"
+          >
+            Terlambat
+          </button>
+          <!-- Tombol konten yang sudah lewat deadline -->
+          <button
+            type="button"
+            class="filter-chip"
+            data-group="deadline"
+            data-value="mendesak"
+            aria-pressed="false"
+          >
+            Mendesak
+          </button>
+          <!-- Tombol konten yang deadline-nya sangat dekat -->
+          <button
+            type="button"
+            class="filter-chip"
+            data-group="deadline"
+            data-value="7-hari"
+            aria-pressed="false"
+          >
+            7 hari
+          </button>
+          <!-- Tombol konten dengan deadline dalam 7 hari -->
+        </div>
+        <!-- Penutup grup Deadline -->
+      </div>
+      <!-- Penutup kotak 1 -->
+
+      <!-- ===== KOTAK 2: PILIHAN STATUS ===== -->
+      <div class="filter-status">
+        <!-- Kotak kanan, terpisah dari kotak 1 -->
+        <label class="filter-label" for="filter-status">Status</label>
+        <!-- Label terhubung ke select lewat for="filter-status" (klik label = fokus ke select) -->
+        <select
+          class="filter-select"
+          id="filter-status"
+          name="status"
+          data-group="status"
+        >
+          <!-- Dropdown status; id harus sama dengan atribut for pada label di atas -->
+          <option value="semua" selected>Semua</option>
+          <!-- Pilihan awal: tampilkan semua status -->
+          <option value="ide">Ide</option>
+          <!-- Hanya konten di tahap Ide -->
+          <option value="take-video">Take video</option>
+          <!-- Hanya konten di tahap Take video -->
+          <option value="editing">Editing</option>
+          <!-- Hanya konten di tahap Editing -->
+          <option value="tayang">Tayang</option>
+          <!-- Hanya konten yang sudah tayang -->
+        </select>
+        <!-- Penutup dropdown -->
+      </div>
+      <!-- Penutup kotak 2 -->
+    </section>
+    <!-- Penutup pembungkus filter -->
+  </body>
+</html>
