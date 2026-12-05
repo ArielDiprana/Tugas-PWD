@@ -1,0 +1,216 @@
+/* ==========================================================
+   VARIABEL (UBAH DI SINI SAJA UNTUK MENGGANTI TAMPILAN)
+   Cara pakai di tempat lain: var(--nama-variabel)
+   ========================================================== */
+:root {
+  /* --- Palet utama (diambil dari desain Content planner) --- */
+  --navy: #1b2a52; /* Biru tua: tombol utama, footer, kartu "Sudah lunas" */
+  --blue: #2f3b73; /* Biru sedang: kartu "Konten mendesak" */
+  --grey: #8f8f93; /* Abu: kartu "Belum masuk" */
+  --soft: #e8eaf2; /* Abu-biru muda: latar baris alur produksi */
+
+  /* --- Warna dasar --- */
+  --bg-page: #f1f3f9; /* Warna latar halaman */
+  --bg-card: #ffffff; /* Warna latar kartu & baris */
+  --border: #d3d7e4; /* Warna garis pembatas tipis */
+  --text: #1b2a52; /* Warna teks utama (biru tua) */
+  --text-muted: #5f6786; /* Warna teks sekunder (deadline) */
+
+  /* --- Warna badge (nomor 8) --- */
+  --badge-normal-bg: #e8eaf2; /* Latar badge "x hari lagi" biasa */
+  --badge-normal-text: #2f3b73; /* Teks badge biasa */
+  --badge-soon-bg: #2f3b73; /* Latar badge mendesak (<= 3 hari) */
+  --badge-soon-text: #ffffff; /* Teks badge mendesak */
+  --badge-done-bg: #1b2a52; /* Latar badge "Sudah lunas" */
+  --badge-done-text: #ffffff; /* Teks badge lunas */
+  --badge-late-bg: #fde0e0; /* Latar badge terlambat (merah, di luar palet) */
+  --badge-late-text: #b3261e; /* Teks badge terlambat */
+
+  /* --- Warna tombol (nomor 10) --- */
+  --btn-bg: #ffffff; /* Latar tombol biasa */
+  --btn-bg-hover: #e8eaf2; /* Latar tombol saat disorot mouse */
+  --danger: #c0392b; /* Warna teks & garis tombol Hapus */
+  --danger-bg-hover: #fdeeee; /* Latar tombol Hapus saat disorot */
+
+  /* --- Font --- */
+  --font:
+    "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif; /* Daftar font, dipakai berurutan */
+  --fs-brand: 15px; /* Ukuran nama brand */
+  --fs-deadline: 12px; /* Ukuran teks deadline */
+  --fs-price: 15px; /* Ukuran harga */
+  --fs-badge: 12px; /* Ukuran teks badge */
+  --fs-control: 13px; /* Ukuran teks dropdown & tombol */
+  --fw-bold: 600; /* Ketebalan teks tebal */
+
+  /* --- Jarak & bentuk --- */
+  --row-pad-y: 14px; /* Padding atas-bawah tiap baris */
+  --row-pad-x: 18px; /* Padding kiri-kanan tiap baris */
+  --gap-meta: 12px; /* Jarak antar elemen di kolom kanan */
+  --radius-card: 20px; /* Lengkung sudut kartu */
+  --radius-control: 999px; /* Lengkung sudut dropdown & tombol */
+  --radius-pill: 999px; /* Lengkung penuh untuk badge */
+}
+
+/* ==========================================================
+   DASAR HALAMAN
+   ========================================================== */
+* {
+  box-sizing: border-box;
+} /* Padding & border dihitung dalam lebar elemen (lebih mudah dihitung) */
+
+body {
+  margin: 0; /* Hapus jarak bawaan browser */
+  font-family: var(--font); /* Pakai font dari variabel */
+  color: var(--text); /* Warna teks default */
+  background: var(--bg-page); /* Latar halaman */
+}
+
+.page {
+  max-width: 900px; /* Lebar maksimum konten */
+  margin: 0 auto; /* Tengah secara horizontal */
+  padding: 24px 16px; /* Jarak dalam halaman: atas-bawah 24, kiri-kanan 16 */
+}
+
+.card {
+  background: var(--bg-card); /* Latar putih kartu */
+  border: 1px solid var(--border); /* Garis tepi tipis */
+  border-radius: var(--radius-card); /* Sudut membulat */
+  overflow: hidden; /* Potong isi yang keluar dari sudut bulat */
+}
+
+/* ==========================================================
+   BARIS ENDORSEMENT (nomor 6 - 10)
+   ========================================================== */
+.endo-row {
+  display: flex; /* Susun anak (info & meta) menyamping */
+  align-items: center; /* Rata tengah secara vertikal */
+  justify-content: space-between; /* Info di kiri, meta di kanan */
+  gap: 12px; /* Jarak minimum antara kiri & kanan */
+  padding: var(--row-pad-y) var(--row-pad-x); /* Ruang dalam baris */
+  border-top: 1px solid var(--border); /* Garis pemisah antar baris */
+}
+.endo-row:first-child {
+  border-top: 0;
+} /* Baris pertama tidak perlu garis atas */
+
+/* ---------- NOMOR 6: nama brand & deadline ---------- */
+.endo-info {
+  min-width: 0;
+} /* Izinkan teks panjang menyusut, tidak mendorong layout */
+
+.endo-brand {
+  margin: 0; /* Hapus margin bawaan <p> */
+  font-size: var(--fs-brand); /* Ukuran nama brand */
+  font-weight: var(--fw-bold); /* Tebal */
+}
+
+.endo-deadline {
+  margin: 2px 0 0; /* Sedikit jarak dari nama brand */
+  font-size: var(--fs-deadline); /* Ukuran kecil */
+  color: var(--text-muted); /* Warna abu */
+}
+
+/* ---------- Kolom kanan (pembungkus nomor 7-10) ---------- */
+.endo-meta {
+  display: flex; /* Susun harga, badge, dropdown, tombol menyamping */
+  align-items: center; /* Rata tengah vertikal */
+  gap: var(--gap-meta); /* Jarak antar elemen */
+  flex-wrap: wrap; /* Boleh turun ke baris baru jika sempit */
+  justify-content: flex-end; /* Rata kanan saat membungkus */
+}
+
+/* ---------- NOMOR 7: harga ---------- */
+.endo-price {
+  font-size: var(--fs-price); /* Ukuran harga */
+  font-weight: var(--fw-bold); /* Tebal */
+  white-space: nowrap; /* Jangan putus baris di tengah "Rp 2.000.000" */
+}
+
+/* ---------- NOMOR 8: badge ---------- */
+.badge {
+  padding: 3px 10px; /* Ruang dalam badge: atas-bawah 3, kiri-kanan 10 */
+  font-size: var(--fs-badge); /* Ukuran teks badge */
+  font-weight: var(--fw-bold); /* Tebal */
+  border-radius: var(--radius-pill); /* Bentuk kapsul */
+  white-space: nowrap; /* Satu baris saja */
+  background: var(--badge-normal-bg); /* Default: warna biasa */
+  color: var(--badge-normal-text); /* Default: teks biasa */
+}
+.badge--soon {
+  background: var(--badge-soon-bg);
+  color: var(--badge-soon-text);
+} /* Mendesak (biru sedang) */
+.badge--done {
+  background: var(--badge-done-bg);
+  color: var(--badge-done-text);
+} /* Lunas (biru tua) */
+.badge--late {
+  background: var(--badge-late-bg);
+  color: var(--badge-late-text);
+} /* Terlambat (merah) */
+
+/* ---------- NOMOR 9: dropdown status ---------- */
+.endo-status {
+  font: inherit; /* Ikuti font halaman (bukan font bawaan select) */
+  font-size: var(--fs-control); /* Ukuran teks dropdown */
+  padding: 6px 10px; /* Ruang dalam */
+  color: var(--text); /* Warna teks */
+  background: var(--btn-bg); /* Latar putih */
+  border: 1px solid var(--border); /* Garis tepi */
+  border-radius: var(--radius-control); /* Sudut membulat */
+  cursor: pointer; /* Kursor tangan saat diarahkan */
+  appearance: none; /* Hilangkan panah bawaan browser */
+  padding-right: 28px; /* Ruang untuk ikon panah */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237b7a8c' stroke-width='1.5'/%3E%3C/svg%3E"); /* Ikon panah (SVG inline) */
+  background-repeat: no-repeat; /* Panah tidak diulang */
+  background-position: right 10px center; /* Posisi panah di kanan */
+}
+
+/* ---------- NOMOR 10: tombol Ubah & Hapus ---------- */
+.endo-actions {
+  display: flex; /* Dua tombol menyamping */
+  gap: 8px; /* Jarak antar tombol */
+}
+
+.btn {
+  font: inherit; /* Ikuti font halaman */
+  font-size: var(--fs-control); /* Ukuran teks tombol */
+  padding: 6px 12px; /* Ruang dalam tombol */
+  color: var(--text); /* Warna teks */
+  background: var(--btn-bg); /* Latar tombol */
+  border: 1px solid var(--border); /* Garis tepi */
+  border-radius: var(--radius-control); /* Sudut membulat */
+  cursor: pointer; /* Kursor tangan */
+}
+.btn:hover {
+  background: var(--btn-bg-hover);
+} /* Efek saat mouse di atas tombol */
+
+.btn--danger {
+  color: var(--danger); /* Teks merah */
+  border-color: var(--danger); /* Garis tepi merah */
+}
+.btn--danger:hover {
+  background: var(--danger-bg-hover);
+} /* Hover tombol Hapus */
+
+.btn:focus-visible,
+.endo-status:focus-visible {
+  outline: 2px solid var(--badge-normal-text); /* Garis fokus saat navigasi keyboard */
+  outline-offset: 2px; /* Jarak garis fokus dari elemen */
+}
+
+/* ==========================================================
+   RESPONSIF (layar kecil / HP)
+   ========================================================== */
+@media (max-width: 640px) {
+  /* Aturan di bawah hanya berlaku di lebar <= 640px */
+  .endo-row {
+    flex-direction: column; /* Info di atas, meta di bawah */
+    align-items: flex-start; /* Rata kiri */
+  }
+  .endo-meta {
+    justify-content: flex-start;
+  } /* Meta ikut rata kiri */
+}
