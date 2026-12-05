@@ -1,0 +1,65 @@
+/* :root = elemen paling atas halaman; variabel di sini bisa dipakai di semua aturan CSS */
+:root {
+  --biru-tua: #1c2a4f;            /* warna utama: tombol, judul, kartu gelap */
+  --biru-tua-hover: #14203f;      /* biru tua yang lebih pekat, untuk tombol saat disorot kursor */
+  --biru-sedang: #2e3b73;         /* warna aksen: dipakai pada kartu "Konten mendesak" dan tahap Editing */
+  --abu-tua: #939393;             /* warna abu pada kartu "Belum masuk" dan nomor tahap */
+  --abu-muda: #eceef5;            /* warna latar halaman dan tombol sekunder */
+  --garis: #c9ccd8;               /* warna garis tepi tipis */
+  --putih: #ffffff;               /* warna kartu dan tulisan di atas biru tua */
+
+  --font-utama: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif; /* jenis huruf; kalau tidak ada, pakai huruf bawaan sistem */
+  --ukuran-judul: 17px;           /* ukuran huruf judul */
+  --ukuran-tombol: 13px;          /* ukuran huruf tombol */
+
+  --radius-tombol: 999px;         /* sudut sangat bulat, membuat tombol berbentuk kapsul seperti di screenshot */
+  --jarak-bawah: 12px;            /* jarak antara baris atas dan isi di bawahnya */
+  --jarak-tombol-y: 8px;          /* ruang dalam tombol, atas dan bawah */
+  --jarak-tombol-x: 16px;         /* ruang dalam tombol, kiri dan kanan */
+}
+
+/* Aturan untuk pembungkus bagian */
+.endorsement {
+  font-family: var(--font-utama);  /* pakai jenis huruf dari variabel */
+  margin-bottom: 32px;             /* jarak ke bagian di bawahnya */
+}
+
+/* Aturan untuk baris atas (judul + tombol) */
+.endorsement__head {
+  display: flex;                   /* susun isi menyamping */
+  justify-content: space-between;  /* judul ke kiri, tombol ke kanan */
+  align-items: center;             /* sejajar di tengah secara vertikal */
+  margin-bottom: var(--jarak-bawah); /* jarak ke isi di bawahnya */
+}
+
+/* Aturan untuk judul */
+.endorsement__title {
+  margin: 0;                       /* hilangkan jarak bawaan browser */
+  font-size: var(--ukuran-judul);  /* ukuran dari variabel */
+  color: var(--biru-tua);          /* warna dari variabel */
+}
+
+/* Aturan untuk tombol biru tua */
+.btn-navy {
+  background: var(--biru-tua);     /* warna latar tombol */
+  color: var(--putih);             /* warna tulisan */
+  border: 1px solid var(--biru-tua); /* garis tepi, warnanya sama dengan latar */
+  padding: var(--jarak-tombol-y) var(--jarak-tombol-x); /* ruang dalam: atas-bawah, kiri-kanan */
+  border-radius: var(--radius-tombol); /* sudut membulat penuh */
+  font-family: inherit;            /* ikut jenis huruf pembungkusnya (tombol biasanya tidak mewarisi otomatis) */
+  font-size: var(--ukuran-tombol); /* ukuran huruf */
+  font-weight: 700;                /* huruf tebal */
+  cursor: pointer;                 /* kursor berubah jadi tangan */
+}
+
+/* Saat kursor berada di atas tombol */
+.btn-navy:hover {
+  background: var(--biru-tua-hover);   /* latar jadi lebih pekat */
+  border-color: var(--biru-tua-hover); /* garis tepi ikut berubah */
+}
+
+/* Saat tombol dipilih lewat keyboard (tombol Tab) */
+.btn-navy:focus-visible {
+  outline: 2px solid var(--biru-sedang); /* garis penanda */
+  outline-offset: 2px;                   /* jarak garis dari tepi tombol */
+}
