@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Konten</title>
+
+<!--
+=====================================================================
+DOKUMENTASI
+=====================================================================
+Halaman Kelola Konten (papan kanban), TANPA navbar.
+
+Struktur folder:
+  kelola-konten/
+  ├── kelola-konten.html  -> struktur halaman (file ini)
+  ├── css/style.css       -> semua tampilan
+  └── js/script.js        -> logika Maju/Mundur
+
+Cara menambah kartu konten:
+  Salin satu <article class="kartu"> ke dalam kolom tujuan, lalu ubah:
+    - data-deadline = tenggat, format YYYY-MM-DD
+    - .judul        = judul konten
+    - .platform     = class "tiktok" atau "reels"
+  Teks sisa hari dihitung otomatis oleh js/script.js.
+
+Cara menambah kolom tahapan:
+  1. Salin satu <section class="kolom"> dan beri data-tahap unik.
+  2. Tambahkan nama tahap ke array urutanTahap di js/script.js.
+  3. Tambahkan warna di css/style.css (.kolom[data-tahap="..."]).
+
+Memakai halaman ini dari navbar milik Anda sendiri:
+  - Tautkan menu "Kelola Konten" ke file ini, atau
+  - Salin isi <main> ke halaman Anda, lalu panggil style.css dan script.js.
+=====================================================================
+-->
+
+<link rel="stylesheet" href="papan_produksi.css">
+</head>
+
+<body>
+
+<main class="halaman">
+  <h1>Kelola Konten</h1>
+  <p class="sub">Geser konten antar tahap dengan tombol Maju dan Mundur.</p>
+
+  <div class="papan" id="papan">
+
+    <!-- Kolom 1: Ide -->
+    <section class="kolom" data-tahap="ide">
+      <h2 class="kolom-judul">Ide <span class="jumlah">0</span></h2>
+      <div class="kolom-isi">
+        <article class="kartu" data-deadline="2026-12-17">
+          <div class="judul">Review skincare 7 hari</div>
+          <div class="baris"><span class="platform tiktok">TikTok</span><span class="sisa"></span></div>
+        </article>
+        <article class="kartu" data-deadline="2026-12-25">
+          <div class="judul">Tips outfit kuliah</div>
+          <div class="baris"><span class="platform reels">Reels</span><span class="sisa"></span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kolom 2: Take Video -->
+    <section class="kolom" data-tahap="video">
+      <h2 class="kolom-judul">Take Video <span class="jumlah">0</span></h2>
+      <div class="kolom-isi">
+        <article class="kartu" data-deadline="2026-12-08">
+          <div class="judul">Unboxing headset</div>
+          <div class="baris"><span class="platform tiktok">TikTok</span><span class="sisa"></span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kolom 3: Editing -->
+    <section class="kolom" data-tahap="editing">
+      <h2 class="kolom-judul">Editing <span class="jumlah">0</span></h2>
+      <div class="kolom-isi">
+        <article class="kartu" data-deadline="2026-12-06">
+          <div class="judul">Vlog day in my life</div>
+          <div class="baris"><span class="platform reels">Reels</span><span class="sisa"></span></div>
+        </article>
+        <article class="kartu" data-deadline="2026-12-04">
+          <div class="judul">Resep sarapan cepat</div>
+          <div class="baris"><span class="platform tiktok">TikTok</span><span class="sisa"></span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kolom 4: Tayang -->
+    <section class="kolom" data-tahap="tayang">
+      <h2 class="kolom-judul">Tayang <span class="jumlah">0</span></h2>
+      <div class="kolom-isi">
+        <article class="kartu" data-deadline="2026-12-01">
+          <div class="judul">Haul belanja bulanan</div>
+          <div class="baris"><span class="platform tiktok">TikTok</span><span class="sisa"></span></div>
+        </article>
+        <article class="kartu" data-deadline="2026-11-28">
+          <div class="judul">Tutorial makeup natural</div>
+          <div class="baris"><span class="platform reels">Reels</span><span class="sisa"></span></div>
+        </article>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="papan_produksi.js"></script>
+</body>
+</html>
