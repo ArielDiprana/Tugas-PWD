@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Menandakan dokumen ini memakai HTML5 -->
+<html lang="id">
+<!-- Elemen akar halaman; lang="id" = bahasa Indonesia -->
+<head>
+  <!-- Bagian informasi halaman (tidak tampil di layar) -->
+  <meta charset="UTF-8" />
+  <!-- Encoding UTF-8 supaya karakter Indonesia tampil benar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Agar tampilan responsif di HP -->
+  <title>Content Planner</title>
+  <!-- Judul di tab browser -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Mempercepat koneksi ke Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Memuat font Inter -->
+  <link rel="stylesheet" href="tambah-konten-baru.css" />
+  <!-- Menghubungkan file CSS eksternal -->
+</head>
+<body>
+  <!-- Seluruh isi yang tampil di layar -->
+
+  <!-- ===== TOMBOL ATAS ===== -->
+  <button type="button" id="addK" class="btn btn-primary">+ Konten baru</button>
+  <!-- Tombol pembuka modal. id="addK" dipakai JS untuk menangkap klik -->
+
+  <!-- ===== MODAL ===== -->
+  <dialog id="modalKonten" class="modal">
+    <!-- <dialog> = elemen bawaan HTML untuk modal. Latar gelap & fokus diatur otomatis oleh browser -->
+    <form method="dialog" id="formKonten" class="modal-card">
+      <!-- method="dialog" = submit form otomatis menutup modal tanpa reload -->
+
+      <F!-- Bagian 1: JUDUL MODAL -->
+      <header class="modal-header">
+        <!-- Pembungkus judul modal -->
+        <h2 class="modal-title">Tambah konten</h2>
+        <!-- Judul modal -->
+      </header>
+
+      <!-- Bagian 2: ISI FORM -->
+      <div class="modal-body">
+        <!-- Pembungkus semua kolom isian -->
+
+        <div class="field">
+          <!-- Satu kelompok: label + input -->
+          <label for="judul">Judul</label>
+          <!-- Label; for="judul" terhubung ke input ber-id judul (klik label = fokus input) -->
+          <input type="text" id="judul" name="judul" required />
+          <!-- Kolom teks untuk judul; required = wajib diisi -->
+        </div>
+
+        <div class="field">
+          <label for="platform">Platform</label>
+          <!-- Label dropdown platform -->
+          <select id="platform" name="platform">
+            <!-- Dropdown pilihan platform -->
+            <option value="TikTok">TikTok</option>
+            <!-- Pilihan 1 -->
+            <option value="Instagram">Instagram</option>
+            <!-- Pilihan 2 -->
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tahap">Tahap</label>
+          <!-- Label dropdown tahap -->
+          <select id="tahap" name="tahap">
+            <!-- Dropdown tahap produksi -->
+            <option value="Ide">Ide</option>
+            <!-- Tahap 1 -->
+            <option value="Take Video">Take Video</option>
+            <!-- Tahap 2 -->
+            <option value="Editing">Editing</option>
+            <!-- Tahap 3 -->
+            <option value="Tayang">Tayang</option>
+            <!-- Tahap 4 -->
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="deadline">Deadline</label>
+          <!-- Label tanggal -->
+          <input type="date" id="deadline" name="deadline" required />
+          <!-- type="date" otomatis menampilkan kalender -->
+        </div>
+      </div>
+
+      <!-- Bagian 3: TOMBOL AKSI -->
+      <footer class="modal-footer">
+        <!-- Pembungkus tombol bawah -->
+        <button type="button" id="btnBatal" class="btn btn-ghost">Batal</button>
+        <!-- Tombol batal; type="button" agar tidak submit form -->
+        <button type="submit" class="btn btn-primary">Simpan</button>
+        <!-- Tombol simpan; type="submit" mengirim form -->
+      </footer>
+
+    </form>
+  </dialog>
+
+  <script src="tambah-konten-baru.js"></script>
+  <!-- JS eksternal, dipasang paling bawah agar HTML sudah termuat -->
+</body>
+</html>
