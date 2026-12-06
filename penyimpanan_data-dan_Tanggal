@@ -1,0 +1,72 @@
+/* ===== PENYIMPANAN DATA DAN TANGGAL (Anggota 4) =====
+   Isi: KEY, S, load(), save(), iso(), parseIso(), bulanOf()
+   Asumsi bentuk data (sesuaikan dengan kesepakatan di M2):
+   S = {
+     konten: [{ id, judul, platform, tahap, deadline, endo }],
+     endo:   [{ id, brand, nilai, deadline, bayar }]
+   }
+   deadline selalu berupa teks "YYYY-MM-DD" (tanggal lokal, bukan UTC).
+*/
+
+const KEY = 'contentPlanner.v1';
+let S = { konten: [], endo: [] };
+
+/* ---------- Tanggal ---------- */
+
+// Tanggal -> "YYYY-MM-DD" memakai zona waktu LOKAL.
+// Bug lama: toISOString() memakai UTC, sehingga pukul 00.00-07.00 WIB
+// hasilnya mundur satu hari.
+function iso(d = new Date()) {
+  if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  const x = d instanceof Date ? d : new Date(d);
+  if (isNaN(x)) return '';
+  const y = x.getFullYear();
+  const m = String(x.getMonth() + 1).padStart(2, '0');
+  const t = String(x.getDate()).padStart(2, '0');
+  return `${y}-${m}-${t}`;
+}
+
+// "YYYY-MM-DD" -> Date pukul 00.00 lokal.
+// Jangan pakai new Date("2026-12-09"), karena dibaca sebagai UTC.
+function parseIso(s) {
+  const [y, m, d] = String(s).split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
+// Ambil bulan (0-11) dari "YYYY-MM-DD" tanpa lewat zona waktu.
+// Dipakai grafik per bulan agar tidak bergeser akibat UTC.
+function bulanOf(s) {
+  return Number(String(s).slice(5, 7)) - 1;
+}
+
+/* ---------- Penyimpanan ---------- */
+
+// Cek bentuk data yang dibaca agar data rusak tidak membuat web error.
+function valid(x) {
+  return x && Array.isArray(x.konten) && Array.isArray(x.endo);
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (valid(data)) {
+        S = data;
+        return;
+      }
+    }
+  } catch (e) {
+    console.warn('Data tersimpan tidak bisa dibaca, memakai data awal.', e);
+  }
+  // Belum ada data, atau datanya rusak: pakai data awal (seed() milik Anggota 5)
+  if (typeof seed === 'function') seed();
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+  } catch (e) {
+    console.warn('Data gagal disimpan.', e);
+  }
+}

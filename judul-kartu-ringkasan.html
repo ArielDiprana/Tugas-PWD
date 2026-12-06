@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rekap &amp; Data - Content planner</title>
+
+  <!-- Font sama seperti halaman Beranda -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="judul-kartu-ringkasan.css">
+</head>
+<body>
+
+  <main class="page">
+
+    <!-- ANGGOTA 1: Judul halaman + deskripsi -->
+    <header class="page-head">
+      <h1>Rekap &amp; Data</h1>
+      <p>pemasukan per bulan dan per brand</p>
+    </header>
+
+    <!-- ANGGOTA 1: Kartu ringkasan -->
+    <section class="stats" aria-label="Ringkasan pemasukan">
+
+      <!-- Kartu 1: Pemasukan lunas -->
+      <article class="stat stat-lunas">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <p class="stat-label">Pemasukan lunas</p>
+        <p class="stat-value" id="lunas">Rp 0</p>
+        <svg class="stat-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
+      </article>
+
+      <!-- Kartu 2: Menunggu pembayaran -->
+      <article class="stat stat-pending">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <p class="stat-label">Menunggu pembayaran</p>
+        <p class="stat-value" id="pending">Rp 0</p>
+        <svg class="stat-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </article>
+
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="kode-judul.js"></script>
+</body>
+</html>
