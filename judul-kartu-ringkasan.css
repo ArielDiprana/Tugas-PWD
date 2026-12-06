@@ -1,0 +1,111 @@
+/* ===== Variabel warna (diambil dari tampilan Beranda) ===== */
+:root {
+  --bg: #eff1f7;          /* latar halaman */
+  --navy: #1b2850;        /* kartu utama */
+  --grey: #9a9a9c;        /* kartu menunggu */
+  --text: #1b2850;        /* teks judul */
+  --muted: #5b6482;       /* teks deskripsi */
+  --white: #ffffff;
+  --radius: 22px;
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* ===== Reset sederhana ===== */
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== Wadah halaman ===== */
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+/* ===== Judul + deskripsi ===== */
+.page-head {
+  display: flex;
+  align-items: baseline;   /* judul dan deskripsi sejajar di garis dasar */
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 20px;
+}
+
+.page-head h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.page-head p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== Grid dua kartu ringkasan ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* ===== Gaya dasar kartu (.stat) ===== */
+.stat {
+  position: relative;
+  overflow: hidden;        /* ikon besar di belakang tidak keluar kartu */
+  min-height: 168px;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-lunas   { background: var(--navy); }
+.stat-pending { background: var(--grey); }
+
+/* Kotak ikon kecil di kiri atas */
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.stat-label {
+  margin-top: auto;        /* dorong label dan nilai ke bawah kartu */
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.stat-value {
+  margin-top: 6px;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  position: relative;      /* tampil di atas ikon latar */
+  z-index: 1;
+}
+
+/* Ikon besar transparan di pojok kanan bawah */
+.stat-bg {
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  width: 120px;
+  height: 120px;
+  opacity: 0.14;
+}
+
+/* ===== Responsif HP ===== */
+@media (max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+  .stat  { min-height: 140px; }
+  .stat-value { font-size: 32px; }
+}
