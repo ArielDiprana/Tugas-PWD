@@ -1,3 +1,11 @@
+body,
+.site-footer {
+  font-family: "Times New Roman", Times, serif;
+}
+
+.btn {
+  font-family: inherit;
+}
 /* ===== PEMBUNGKUS & VARIABEL KHUSUS FOOTER ===== */
 .site-footer {
   --navy-900: #1b2551; /* warna navy gelap: latar footer */
@@ -13,7 +21,6 @@
 
   margin-top: var(--section-gap, 24px); /* jarak dari konten di atasnya */
   padding: 0; /* padding halaman sudah diatur di global.css */
-  font-family: var(--font-main, "Inter", system-ui, sans-serif);
   line-height: 1.6; /* jarak antarbaris teks */
 }
 

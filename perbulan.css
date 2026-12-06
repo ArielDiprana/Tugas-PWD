@@ -1,0 +1,183 @@
+/* ==========================================================
+   GRAFIK "PER BULAN" (Rekap & Data)
+   Nama variabel diawali "--bulan-" supaya tidak bentrok
+   dengan variabel di komponen lain (navbar, header, filter, dll).
+   ========================================================== */
+
+:root { /* :root = elemen <html>; variabel di sini bisa dipakai di seluruh halaman lewat var(--nama) */
+
+  /* --- Warna (disamakan dengan kartu, navbar, header, dan alur produksi) --- */
+  --bulan-surface: #ffffff;            /* latar kartu grafik (putih) */
+  --bulan-border: #dfe2ea;             /* garis tepi kartu (abu muda, sama seperti kotak alur produksi) */
+  --bulan-text: #1b2748;               /* warna navy: judul dan teks (sama seperti kartu "Sudah lunas") */
+  --bulan-muted: #6b7385;              /* abu: nama bulan dan angka di atas batang */
+  --bulan-lunas: #1b2748;              /* warna batang "Lunas" (navy) */
+  --bulan-menunggu: #9a9a9a;           /* warna batang "Menunggu" (abu, sama seperti kartu "Belum masuk") */
+  --bulan-chip-lunas-bg: #e5e8f0;      /* latar legenda "Lunas" (abu-biru muda, sama seperti kotak ikon kartu putih) */
+  --bulan-chip-menunggu-bg: #eceff4;   /* latar legenda "Menunggu" (abu muda) */
+  --bulan-chip-text: #1b2748;          /* warna teks legenda */
+
+  /* --- Bentuk & ukuran --- */
+  --bulan-radius-card: 22px;           /* kelengkungan sudut kartu (sama seperti kartu ringkasan) */
+  --bulan-radius-pill: 999px;          /* nilai besar = bentuk kapsul penuh */
+  --bulan-radius-bar: 10px 10px 4px 4px; /* sudut batang: atas membulat, bawah hampir lurus */
+  --bulan-padding: 24px;               /* ruang di dalam kartu */
+  --bulan-chart-height: 260px;         /* tinggi area batang (dari dasar sampai puncak tertinggi) */
+  --bulan-value-space: 26px;           /* ruang kosong di atas batang tertinggi untuk angka */
+  --bulan-gap-cols: 14px;              /* jarak antar kolom bulan */
+  --bulan-bar-max-width: 56px;         /* lebar maksimum satu batang */
+
+  /* --- Data grafik --- */
+  --bulan-nilai-maks: 3.5;             /* nilai tertinggi (juta); batang dengan nilai ini setinggi 100%. Ubah jika ada nilai yang lebih besar */
+
+  /* --- Teks --- */
+  --bulan-font: var(--font-main, "Plus Jakarta Sans", system-ui, sans-serif); /* pakai font global bila ada, jika tidak pakai cadangan */
+
+  /* --- Lebar kartu --- */
+  --bulan-panel-max-width: 560px;      /* lebar maksimum kartu; hapus/ubah jika nanti ditaruh dalam grid 2 kolom */
+}
+
+/* ===== KARTU PEMBUNGKUS ===== */
+.chart-panel {
+  max-width: var(--bulan-panel-max-width);     /* batasi lebar kartu */
+  margin: var(--section-gap, 24px) 0 0;        /* jarak dari bagian di atasnya */
+  padding: var(--bulan-padding);               /* ruang di dalam kartu */
+  font-family: var(--bulan-font);              /* pakai font dari variabel */
+  color: var(--bulan-text);                    /* warna teks default */
+  background: var(--bulan-surface);            /* latar putih */
+  border: 1px solid var(--bulan-border);       /* garis tepi tipis */
+  border-radius: var(--bulan-radius-card);     /* sudut membulat */
+}
+
+/* ===== JUDUL ===== */
+.chart-title {
+  margin: 0 0 12px;                            /* jarak ke legenda di bawahnya */
+  font-size: 1.1rem;                           /* ukuran judul */
+  font-weight: 800;                            /* sangat tebal */
+  letter-spacing: -0.01em;                     /* huruf sedikit dirapatkan */
+}
+
+/* ===== LEGENDA ===== */
+.chart-legend {
+  display: flex;                               /* item legenda berjajar horizontal */
+  flex-wrap: wrap;                             /* boleh turun baris di layar sempit */
+  gap: 8px;                                    /* jarak antar item */
+  margin: 0;                                   /* hapus margin bawaan <ul> */
+  padding: 0;                                  /* hapus padding bawaan <ul> */
+  list-style: none;                            /* hapus bullet bawaan */
+}
+
+.legend-item {
+  display: inline-flex;                        /* titik warna dan teks berjajar */
+  align-items: center;                         /* sejajar di tengah secara vertikal */
+  gap: 6px;                                    /* jarak titik warna ke teks */
+  padding: 4px 12px;                           /* ruang dalam kapsul */
+  font-size: 0.75rem;                          /* ukuran teks kecil */
+  font-weight: 700;                            /* tebal */
+  color: var(--bulan-chip-text);               /* warna teks navy */
+  border-radius: var(--bulan-radius-pill);     /* bentuk kapsul */
+}
+
+.legend-item::before {
+  content: "";                                 /* elemen hiasan (titik warna), tanpa teks */
+  width: 8px;                                  /* lebar titik */
+  height: 8px;                                 /* tinggi titik */
+  border-radius: 50%;                          /* bentuk lingkaran */
+}
+
+.legend-item--lunas {
+  background: var(--bulan-chip-lunas-bg);      /* latar kapsul "Lunas" */
+}
+
+.legend-item--lunas::before {
+  background: var(--bulan-lunas);              /* titik navy = warna batang lunas */
+}
+
+.legend-item--menunggu {
+  background: var(--bulan-chip-menunggu-bg);   /* latar kapsul "Menunggu" */
+}
+
+.legend-item--menunggu::before {
+  background: var(--bulan-menunggu);           /* titik abu = warna batang menunggu */
+}
+
+/* ===== AREA BATANG ===== */
+.chart-bars {
+  display: flex;                               /* kolom bulan berjajar horizontal */
+  align-items: flex-end;                       /* semua kolom rata di bawah */
+  gap: var(--bulan-gap-cols);                  /* jarak antar kolom */
+  margin-top: 20px;                            /* jarak dari legenda */
+}
+
+/* ===== SATU KOLOM (batang + nama bulan) ===== */
+.bar-col {
+  flex: 1;                                     /* semua kolom sama lebar */
+  min-width: 0;                                /* boleh menyusut di layar sempit */
+  display: flex;                               /* susun area batang dan nama bulan */
+  flex-direction: column;                      /* tersusun dari atas ke bawah */
+  align-items: center;                         /* isi kolom di tengah */
+  gap: 10px;                                   /* jarak batang ke nama bulan */
+}
+
+/* ===== AREA TEMPAT BATANG BERDIRI ===== */
+.bar-track {
+  display: flex;                               /* dipakai agar batang menempel di dasar */
+  align-items: flex-end;                       /* batang tumbuh dari bawah ke atas */
+  justify-content: center;                     /* batang di tengah kolom */
+  width: 100%;                                 /* selebar kolom */
+  height: var(--bulan-chart-height);           /* tinggi area batang */
+  padding-top: var(--bulan-value-space);       /* sisakan ruang di atas untuk angka batang tertinggi */
+}
+
+/* ===== BATANG ===== */
+.bar {
+  position: relative;                          /* acuan posisi untuk angka di atas batang */
+  width: 100%;                                 /* selebar kolom... */
+  max-width: var(--bulan-bar-max-width);       /* ...tapi tidak lebih dari batas ini */
+  height: calc(var(--nilai) / var(--bulan-nilai-maks) * 100%); /* tinggi = nilai ÷ nilai tertinggi × 100%; --nilai diisi di HTML */
+  background: var(--bulan-lunas);              /* warna default batang (navy) */
+  border-radius: var(--bulan-radius-bar);      /* sudut batang */
+}
+
+.bar--lunas {
+  background: var(--bulan-lunas);              /* batang lunas: navy */
+}
+
+.bar--menunggu {
+  background: var(--bulan-menunggu);           /* batang menunggu: abu */
+}
+
+/* ===== ANGKA DI ATAS BATANG ===== */
+.bar-value {
+  position: absolute;                          /* lepas dari alur, posisi bebas terhadap batang */
+  bottom: 100%;                                /* menempel tepat di atas batang */
+  left: 50%;                                   /* mulai dari tengah batang */
+  transform: translateX(-50%);                 /* geser setengah lebar teks agar benar-benar di tengah */
+  margin-bottom: 6px;                          /* jarak kecil antara angka dan batang */
+  font-size: 0.7rem;                           /* ukuran kecil */
+  font-weight: 600;                            /* agak tebal */
+  color: var(--bulan-muted);                   /* abu */
+  white-space: nowrap;                         /* angka tidak turun baris */
+}
+
+/* ===== NAMA BULAN ===== */
+.bar-label {
+  font-size: 0.75rem;                          /* ukuran kecil */
+  font-weight: 500;                            /* sedang */
+  color: var(--bulan-muted);                   /* abu */
+}
+
+/* ===== RESPONSIF (layar <= 480px) ===== */
+@media (max-width: 480px) {
+  .chart-panel {
+    padding: 18px;                             /* padding kartu diperkecil */
+  }
+
+  .chart-bars {
+    gap: 8px;                                  /* jarak antar kolom diperkecil */
+  }
+
+  :root {
+    --bulan-chart-height: 200px;               /* area batang dipendekkan di HP */
+  }
+}

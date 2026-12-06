@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- Menandakan dokumen ini memakai standar HTML5 -->
+<html lang="id">
+  <!-- Elemen akar halaman; lang="id" = bahasa Indonesia (membantu SEO & screen reader) -->
+  <head>
+    <!-- Bagian metadata: pengaturan halaman yang tidak tampil di layar -->
+    <meta charset="UTF-8" />
+    <!-- Encoding UTF-8 agar semua karakter tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Membuat layout responsif di layar HP -->
+    <title>Content Planner – Rekap per Bulan</title>
+    <!-- Judul yang muncul di tab browser -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Mempercepat koneksi ke Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Mempercepat koneksi ke server file font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Memuat font Plus Jakarta Sans (sama dengan komponen lain) -->
+
+    <link rel="stylesheet" href="global.css" />
+    <!-- CSS global: reset, font, warna latar halaman (dimuat lebih dulu) -->
+    <link rel="stylesheet" href="perbulan.css" />
+    <!-- CSS khusus komponen grafik "Per bulan" -->
+  </head>
+
+  <body>
+    <!-- Seluruh konten yang tampil di layar -->
+
+    <!-- ========================================================= -->
+    <!-- GRAFIK PEMASUKAN PER BULAN (bagian no. 1 pada Rekap & Data) -->
+    <!-- Nanti diletakkan di sebelah kiri panel "Per brand"        -->
+    <!-- ========================================================= -->
+
+    <section class="chart-panel" aria-labelledby="judul-per-bulan">
+      <!-- Kartu pembungkus grafik; aria-labelledby menghubungkan kartu dengan judulnya (aksesibilitas) -->
+
+      <h2 class="chart-title" id="judul-per-bulan">Per bulan</h2>
+      <!-- Judul kartu; id harus sama dengan aria-labelledby di atas -->
+
+      <!-- ===== LEGENDA: penjelasan warna batang ===== -->
+      <ul class="chart-legend" aria-label="Keterangan warna batang">
+        <!-- Daftar legenda; <ul> dipakai karena berisi kumpulan item sejenis -->
+        <li class="legend-item legend-item--lunas">Lunas</li>
+        <!-- Legenda 1: batang berwarna navy = pemasukan yang sudah lunas -->
+        <li class="legend-item legend-item--menunggu">Menunggu</li>
+        <!-- Legenda 2: batang berwarna abu = pembayaran yang masih menunggu -->
+      </ul>
+      <!-- Penutup legenda -->
+
+      <!-- ===== AREA BATANG ===== -->
+      <div
+        class="chart-bars"
+        id="bars"
+        role="group"
+        aria-label="Grafik batang pemasukan per bulan, dalam juta rupiah"
+      >
+        <!-- Wadah semua batang; id="bars" dipakai per_bulan.js untuk mengisi batang; role="group" + aria-label menjelaskan isi grafik untuk screen reader -->
+
+        <!-- Kosong dulu: batang, angka, dan nama bulan dibuat otomatis oleh per_bulan.js -->
+        <!-- Bentuk satu kolom yang dibuat JS (untuk Juli): -->
+        <!--
+        <div class="bar-col">
+          <div class="bar-track">
+            <div class="bar bar--lunas" style="--nilai: 1.0">
+              <span class="bar-value">1,0</span>
+            </div>
+          </div>
+          <span class="bar-label">Jul</span>
+        </div>
+        -->
+      </div>
+      <!-- Penutup area batang -->
+    </section>
+    <!-- Penutup kartu grafik -->
+
+    <script src="perbulan.js"></script>
+    <!-- JavaScript eksternal: membuat batang di dalam id="bars". Ditaruh paling bawah supaya wadahnya sudah ada saat script jalan -->
+  </body>
+</html>
