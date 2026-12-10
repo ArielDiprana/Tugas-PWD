@@ -1,15 +1,21 @@
 /* ===== VARIABEL (:root) ===== */
-:root { /* variabel global untuk seluruh CSS */
+:root {
+  /* variabel global untuk seluruh CSS */
   --color-bg: #f3f4f7; /* latar halaman */
-  --color-navy: #1d2850; /* navy tua (kartu 1, kotak ikon kartu 2) */
-  --color-navy-2: #2d3b6b; /* navy sedang (kartu 3) */
-  --color-grey: #9a9a9a; /* abu-abu (kartu 2) */
+  --color-navy: var(--c-navy); /* navy tua (kartu 1, kotak ikon kartu 2) */
+  --color-navy-2: var(--c-blue); /* navy sedang (kartu 3) */
+  --color-grey: var(--c-grey); /* abu-abu (kartu 2) */
   --color-white: #ffffff; /* putih (kartu 4, teks pada kartu gelap) */
-  --color-ink: #151b2e; /* teks gelap */
-  --color-icon-light: #e3e7ef; /* latar kotak ikon kartu putih */
-  --color-icon-navy: rgba(255, 255, 255, 0.18); /* latar kotak ikon di kartu navy */
+  --color-ink: var(--c-navy); /* teks gelap */
+  --color-icon-light: var(--c-soft); /* latar kotak ikon kartu putih */
+  --color-icon-navy: rgba(
+    255,
+    255,
+    255,
+    0.18
+  ); /* latar kotak ikon di kartu navy */
   --mark-light: rgba(255, 255, 255, 0.12); /* ikon samar di kartu gelap */
-  --mark-dark: rgba(0, 0, 0, 0.10); /* ikon samar di kartu abu-abu */
+  --mark-dark: rgba(0, 0, 0, 0.1); /* ikon samar di kartu abu-abu */
   --mark-pale: #ececec; /* ikon samar di kartu putih */
   --font-main: "Plus Jakarta Sans", system-ui, sans-serif; /* font + cadangan */
   --fs-label: 0.95rem; /* ukuran label */
@@ -22,19 +28,23 @@
 }
 
 /* ===== RESET & DASAR ===== */
-* { margin: 0; padding: 0; box-sizing: border-box; } /* hapus margin/padding bawaan */
-body { font-family: var(--font-main); background: var(--color-bg); color: var(--color-ink); } /* font, latar, warna teks */
-.container { width: min(100% - 2rem, var(--container)); margin: 2rem auto; } /* lebar terbatas, rata tengah */
 
 /* ===== GRID KARTU ===== */
-.stats { /* pembungkus 4 kartu */
+.stats {
+  /* pembungkus 4 kartu */
+  max-width: var(
+    --container-max,
+    1200px
+  ); /* lebar maksimum sama dengan komponen lain */
+  margin: var(--section-gap, 24px) auto 0; /* rata tengah + jarak antarbagian */
   display: grid; /* aktifkan grid */
   grid-template-columns: repeat(4, 1fr); /* 4 kolom sama lebar */
   gap: var(--space); /* jarak antar kartu */
 }
 
 /* ===== KARTU ===== */
-.card { /* gaya dasar semua kartu; warna diambil dari variabel yang di-set modifier */
+.card {
+  /* gaya dasar semua kartu; warna diambil dari variabel yang di-set modifier */
   position: relative; /* acuan posisi untuk ikon besar samar */
   overflow: hidden; /* potong ikon samar yang keluar kartu */
   display: flex; /* susun isi ke bawah */
@@ -49,39 +59,93 @@ body { font-family: var(--font-main); background: var(--color-bg); color: var(--
   border: 1px solid var(--card-border, transparent); /* garis tepi (default tak terlihat) */
   box-shadow: 0 6px 16px rgba(29, 40, 80, 0.12); /* bayangan lembut */
 }
-.card--lunas { --card-bg: var(--color-navy); --card-fg: var(--color-white); --icon-bg: var(--color-icon-navy); --icon-fg: var(--color-white); --mark: var(--mark-light); } /* kartu 1: navy tua */
-.card--belum { --card-bg: var(--color-grey); --card-fg: var(--color-ink); --icon-bg: var(--color-navy); --icon-fg: var(--color-white); --mark: var(--mark-dark); } /* kartu 2: abu-abu */
-.card--mendesak { --card-bg: var(--color-navy-2); --card-fg: var(--color-white); --icon-bg: var(--color-icon-navy); --icon-fg: var(--color-white); --mark: var(--mark-light); } /* kartu 3: navy sedang */
-.card--tayang { --card-bg: var(--color-white); --card-fg: var(--color-ink); --card-border: var(--color-navy); --icon-bg: var(--color-icon-light); --icon-fg: var(--color-ink); --mark: var(--mark-pale); } /* kartu 4: putih bergaris */
+.card--lunas {
+  --card-bg: var(--color-navy);
+  --card-fg: var(--color-white);
+  --icon-bg: var(--color-icon-navy);
+  --icon-fg: var(--color-white);
+  --mark: var(--mark-light);
+} /* kartu 1: navy tua */
+.card--belum {
+  --card-bg: var(--color-grey);
+  --card-fg: var(--color-ink);
+  --icon-bg: var(--color-navy);
+  --icon-fg: var(--color-white);
+  --mark: var(--mark-dark);
+} /* kartu 2: abu-abu */
+.card--mendesak {
+  --card-bg: var(--color-navy-2);
+  --card-fg: var(--color-white);
+  --icon-bg: var(--color-icon-navy);
+  --icon-fg: var(--color-white);
+  --mark: var(--mark-light);
+} /* kartu 3: navy sedang */
+.card--tayang {
+  --card-bg: var(--color-white);
+  --card-fg: var(--color-ink);
+  --card-border: var(--color-navy);
+  --icon-bg: var(--color-icon-light);
+  --icon-fg: var(--color-ink);
+  --mark: var(--mark-pale);
+} /* kartu 4: putih bergaris */
 
 /* ===== ISI KARTU ===== */
-.icon { /* gaya semua ikon SVG */
+.icon {
+  /* gaya semua ikon SVG */
   fill: none; /* tanpa isi, hanya garis */
   stroke: currentColor; /* warna garis ikut warna teks */
   stroke-width: 2; /* ketebalan garis */
   stroke-linecap: round; /* ujung garis membulat */
   stroke-linejoin: round; /* sudut garis membulat */
 }
-.card__icon { /* kotak ikon kecil */
-  display: grid; place-items: center; /* ikon di tengah kotak */
-  width: 48px; height: 48px; /* ukuran kotak */
+.card__icon {
+  /* kotak ikon kecil */
+  display: grid;
+  place-items: center; /* ikon di tengah kotak */
+  width: 48px;
+  height: 48px; /* ukuran kotak */
   border-radius: var(--radius-icon); /* sudut membulat */
   background: var(--icon-bg); /* warna latar dari modifier */
   color: var(--icon-fg); /* warna ikon dari modifier */
 }
-.card__icon .icon { width: 22px; height: 22px; } /* ukuran ikon di dalam kotak */
-.card__label { font-size: var(--fs-label); font-weight: 700; margin-bottom: 0.3rem; } /* judul kartu */
-.card__value { font-size: var(--fs-value); font-weight: 800; line-height: 1.1; } /* angka besar */
-.card__rp { font-size: var(--fs-rp); font-weight: 700; } /* tulisan "Rp" lebih kecil */
-.card__mark { /* ikon besar samar di pojok */
+.card__icon .icon {
+  width: 22px;
+  height: 22px;
+} /* ukuran ikon di dalam kotak */
+.card__label {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+} /* judul kartu */
+.card__value {
+  font-size: var(--fs-value);
+  font-weight: 800;
+  line-height: 1.1;
+} /* angka besar */
+.card__rp {
+  font-size: var(--fs-rp);
+  font-weight: 700;
+} /* tulisan "Rp" lebih kecil */
+.card__mark {
+  /* ikon besar samar di pojok */
   position: absolute; /* lepas dari alur, taruh bebas */
-  right: -14px; bottom: -14px; /* sebagian keluar kartu (terpotong overflow) */
-  width: 120px; height: 120px; /* ukuran besar */
+  right: -14px;
+  bottom: -14px; /* sebagian keluar kartu (terpotong overflow) */
+  width: 120px;
+  height: 120px; /* ukuran besar */
   color: var(--mark); /* warna samar dari modifier */
   stroke-width: 2.6; /* garis lebih tebal */
   pointer-events: none; /* tidak menghalangi klik */
 }
 
 /* ===== RESPONSIF ===== */
-@media (max-width: 1000px) { .stats { grid-template-columns: repeat(2, 1fr); } } /* tablet: 2 kolom */
-@media (max-width: 520px) { .stats { grid-template-columns: 1fr; } } /* HP: 1 kolom */
+@media (max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+} /* tablet: 2 kolom */
+@media (max-width: 520px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+} /* HP: 1 kolom */

@@ -1,10 +1,10 @@
 /* ===== Variabel khusus Navbar =====
    Dilingkup ke .navbar agar tidak bentrok dengan komponen lain. */
 .navbar {
-  --ink: #1a1f44;
-  --muted: #5a5f85;
+  --ink: var(--c-navy);
+  --muted: var(--c-muted);
   --card: #ffffff;
-  --nav-border: #d9dce3;
+  --nav-border: var(--c-line);
   --space-sm: 12px;
   --space-md: 20px;
   --space-lg: 36px;
@@ -66,20 +66,22 @@
 
 .navbar__link {
   display: block;
-  padding: 8px 18px;            /* ruang di dalam "pil" menu */
+  padding: 8px 18px; /* ruang di dalam "pil" menu */
   border-radius: var(--radius-pill);
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap; /* teks menu tidak turun baris */
-  transition: color 0.15s, background-color 0.15s;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
 }
 
 /* Efek saat kursor di atas tautan */
 .navbar__link:hover {
   color: var(--ink);
-  background: #eef0f8;
+  background: var(--c-soft);
 }
 
 /* Penanda halaman yang sedang aktif: pil navy dengan teks putih */

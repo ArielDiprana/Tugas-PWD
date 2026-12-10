@@ -1,11 +1,13 @@
 .hero {
   --color-surface: #ffffff; /* Warna latar kartu header (putih) */
-  --color-primary: #1c2a4a; /* Warna navy: judul, tombol utama, aksen kiri kartu */
-  --color-text: #6b7280; /* Warna teks deskripsi (abu) */
-  --color-eyebrow: #4b5563; /* Warna teks kecil di atas judul */
-  --color-muted: #c9ced6; /* Abu muda: lingkaran, garis, border kartu */
-  --color-grey: #9ca3af; /* Abu sedang: pil kanan bawah & tombol play */
-  --color-secondary-bg: #eceff4; /* Latar tombol sekunder */
+  --color-primary: var(
+    --c-navy
+  ); /* Warna navy: judul, tombol utama, aksen kiri kartu */
+  --color-text: var(--c-muted); /* Warna teks deskripsi (abu) */
+  --color-eyebrow: var(--c-muted); /* Warna teks kecil di atas judul */
+  --color-muted: var(--c-line); /* Abu muda: lingkaran, garis, border kartu */
+  --color-grey: var(--c-grey); /* Abu sedang: pil kanan bawah & tombol play */
+  --color-secondary-bg: var(--c-soft); /* Latar tombol sekunder */
   --color-white: #ffffff; /* Putih murni untuk teks di tombol utama */
 
   --space-card: 40px; /* Padding dalam kartu */
@@ -107,7 +109,7 @@
 }
 
 .art-circle {
-  fill: #eef0f4;
+  fill: var(--c-soft);
   stroke: var(--color-muted);
   stroke-width: 1;
 } /* Lingkaran latar HP */

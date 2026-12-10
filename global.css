@@ -1,42 +1,195 @@
 /* ==========================================================
    GLOBAL CSS
-   Mengatur reset dasar, font, warna latar halaman, dan ukuran
-   wadah yang seragam untuk seluruh komponen Content Planner.
+   Satu-satunya tempat warna tema, ukuran wadah, tombol dan
+   lencana yang dipakai bersama oleh SEMUA komponen.
    ========================================================== */
 
 :root {
+  /* :root = seluruh halaman; variabel di sini bisa dipakai di mana saja lewat var(--nama) */
+
+  /* --- Palet warna utama (ubah di sini untuk mengganti warna seluruh web) --- */
+  --c-navy: #1b2748; /* biru tua: teks, tombol utama, kartu "Sudah lunas" */
+  --c-navy-dark: #121a33; /* biru tua lebih gelap: saat tombol disorot kursor */
+  --c-blue: #2d3b6e; /* biru sedang: kartu "Konten mendesak" */
+  --c-grey: #9a9a9a; /* abu-abu: kartu "Belum masuk" */
+  --c-soft: #e8eaf1; /* abu-biru muda: latar kolom & tombol biasa */
+  --c-line: #dfe2ea; /* abu muda: garis tepi */
+  --c-muted: #6b7385; /* abu gelap: teks sekunder */
+  --c-danger: #c0392b; /* merah: tombol Hapus */
+
+  /* --- Warna penanda tenggat (SENGAJA beda-beda supaya mudah dibedakan) --- */
+  --tg-aman-bg: #e4e6f0;
+  --tg-aman-tx: #4b5478; /* masih lama (lebih dari 7 hari) */
+  --tg-dekat-bg: #fff0b3;
+  --tg-dekat-tx: #8a5300; /* kuning: 4 sampai 7 hari lagi */
+  --tg-mendesak-bg: #ffe0e5;
+  --tg-mendesak-tx: #c92a3f; /* merah: besok / hari ini / terlambat */
+  --tg-selesai-bg: #d6f5e3;
+  --tg-selesai-tx: #1c7c47; /* hijau: sudah tayang / sudah lunas */
+
   /* --- Ukuran & tata letak seragam --- */
-  --container-max: 1200px;
-  --page-padding: 24px;
-  --section-gap: 24px;
-  --radius-card: 28px;
-  --radius-pill: 999px;
+  --container-max: 1200px; /* lebar maksimum SEMUA bagian (inilah yang mencegah melebar saat zoom out) */
+  --page-padding: 24px; /* jarak isi halaman dari tepi layar */
+  --section-gap: 24px; /* jarak antarbagian */
+  --radius-card: 28px; /* kelengkungan sudut kartu besar */
+  --radius-pill: 999px; /* nilai besar = bentuk kapsul */
 
   /* --- Font & warna dasar halaman --- */
-  --font-main: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bg-page: #f4f5f8;
-  --text-main: #1a1f44;
+  --font-main:
+    "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI",
+    sans-serif; /* daftar font (dipakai berurutan) */
+  --bg-page: #f4f5f8; /* warna latar halaman */
+  --text-main: var(--c-navy); /* warna teks utama */
 }
 
 /* ===== Reset dasar ===== */
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+  box-sizing: border-box; /* lebar elemen sudah termasuk padding & border */
+}
+
+[hidden] {
+  display: none !important; /* elemen ber-atribut hidden benar-benar disembunyikan */
 }
 
 body {
-  margin: 0;
-  padding: var(--page-padding);
-  background: var(--bg-page);
-  font-family: var(--font-main);
-  color: var(--text-main);
+  margin: 0; /* hapus jarak bawaan browser */
+  padding: var(--page-padding); /* ruang di sekeliling halaman */
+  background: var(--bg-page); /* latar halaman */
+  font-family: var(--font-main); /* font seluruh halaman */
+  color: var(--text-main); /* warna teks default */
 }
 
-/* Responsif padding halaman di layar kecil */
+/* ===== Baris atas: navbar + tombol Reset data ===== */
+.bar-atas {
+  display: flex; /* navbar dan tombol reset berdampingan */
+  align-items: center; /* sejajar di tengah secara vertikal */
+  gap: 12px; /* jarak antara navbar dan tombol reset */
+  max-width: var(--container-max); /* lebar maksimum sama dengan bagian lain */
+  margin: 0 auto; /* rata tengah */
+}
+.bar-atas > #navbar {
+  flex: 1; /* navbar mengambil sisa lebar */
+  min-width: 0; /* boleh menyusut di layar sempit */
+}
+
+/* ===== Halaman (view): hanya satu yang tampil ===== */
+.view {
+  display: none; /* semua halaman disembunyikan dulu */
+}
+.view.is-active {
+  display: block; /* halaman aktif (diatur navbar.js) ditampilkan */
+}
+
+/* ===== Baris judul bagian: judul kiri, tombol kanan ===== */
+.judul-baris {
+  display: flex; /* judul dan tombol sejajar */
+  align-items: center; /* tengah secara vertikal */
+  justify-content: space-between; /* judul kiri, tombol kanan */
+  gap: 12px; /* jarak minimum */
+  flex-wrap: wrap; /* boleh turun baris di layar sempit */
+  max-width: var(--container-max); /* lebar maksimum seragam */
+  margin: var(--section-gap) auto 0; /* rata tengah + jarak dari bagian di atasnya */
+}
+.judul-seksi {
+  margin: 0; /* hapus margin bawaan judul */
+  font-size: 1.15rem; /* ukuran judul */
+  font-weight: 800; /* sangat tebal */
+}
+
+/* ===== Dua grafik berdampingan di halaman Rekap ===== */
+.rekap-grid {
+  display: grid; /* pakai CSS Grid */
+  grid-template-columns: 1.4fr 1fr; /* kiri (per bulan) lebih lebar dari kanan (per brand) */
+  gap: 18px; /* jarak antar grafik */
+  max-width: var(--container-max); /* lebar maksimum seragam */
+  margin: 18px auto 0; /* rata tengah + jarak atas */
+}
+@media (max-width: 860px) {
+  .rekap-grid {
+    grid-template-columns: 1fr;
+  } /* di layar sempit: grafik bertumpuk */
+}
+
+/* ===== Tombol bersama ===== */
+.tombol {
+  font: inherit; /* ikuti font halaman (tombol tidak otomatis mewarisi) */
+  font-size: 0.85rem; /* ukuran teks tombol */
+  font-weight: 700; /* tebal */
+  padding: 10px 20px; /* ruang dalam tombol */
+  border: 1px solid var(--c-line); /* garis tepi tipis */
+  border-radius: var(--radius-pill); /* bentuk kapsul */
+  background: var(--c-soft); /* latar tombol biasa */
+  color: var(--c-navy); /* warna teks */
+  cursor: pointer; /* kursor tangan */
+  transition: background-color 0.15s; /* perubahan warna halus saat disorot */
+}
+.tombol:hover {
+  background: var(--c-line);
+} /* sedikit lebih gelap saat disorot */
+.tombol:focus-visible {
+  outline: 3px solid var(--c-grey);
+  outline-offset: 2px;
+} /* garis fokus untuk pengguna keyboard */
+.tombol--utama {
+  background: var(--c-navy);
+  border-color: var(--c-navy);
+  color: #fff;
+} /* tombol utama: navy, teks putih */
+.tombol--utama:hover {
+  background: var(--c-navy-dark);
+} /* navy lebih gelap saat disorot */
+.tombol--kecil {
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  background: #fff;
+} /* varian kecil (Ubah, Maju, dll.) */
+.tombol--bahaya {
+  color: var(--c-danger);
+  border-color: var(--c-danger);
+} /* tombol Hapus: merah */
+.tombol--bahaya:hover {
+  background: #fdeeee;
+} /* latar merah muda saat disorot */
+
+/* ===== Lencana (badge) bersama ===== */
+.lencana {
+  display: inline-block; /* bisa diberi padding tapi tetap sebaris */
+  padding: 3px 10px; /* ruang dalam */
+  border-radius: var(--radius-pill); /* bentuk kapsul */
+  font-size: 0.75rem; /* teks kecil */
+  font-weight: 700; /* tebal */
+  white-space: nowrap; /* tidak patah baris */
+}
+.lencana--aman {
+  background: var(--tg-aman-bg);
+  color: var(--tg-aman-tx);
+} /* tenggat masih lama */
+.lencana--dekat {
+  background: var(--tg-dekat-bg);
+  color: var(--tg-dekat-tx);
+} /* tenggat dekat */
+.lencana--mendesak {
+  background: var(--tg-mendesak-bg);
+  color: var(--tg-mendesak-tx);
+} /* tenggat mendesak / terlambat */
+.lencana--selesai {
+  background: var(--tg-selesai-bg);
+  color: var(--tg-selesai-tx);
+} /* sudah tayang / lunas */
+.lencana--tiktok {
+  background: #dde3f6;
+  color: var(--c-navy);
+} /* platform TikTok: biru muda */
+.lencana--reels {
+  background: #e7e7ea;
+  color: #4a4a52;
+} /* platform Reels: abu */
+
 @media (max-width: 600px) {
   :root {
     --page-padding: 12px;
     --section-gap: 16px;
-  }
+  } /* di HP: jarak diperkecil */
 }

@@ -21,98 +21,16 @@
   </head>
   <body>
     <main class="page">
-      <!-- Pembungkus halaman -->
-      <div class="card">
+      <!-- Pembungkus daftar -->
+      <div class="endo-kartu">
         <!-- Kartu putih pembungkus semua baris -->
-
-        <!-- Wadah baris endorsement (id="endo"). Baris ditulis langsung di HTML,
-           jadi tampil tanpa JavaScript. Untuk menambah baris, salin satu <div class="endo-row"> -->
-        <div id="endo">
-          <!-- ================= BARIS 1: Brand A ================= -->
-          <div class="endo-row">
-            <!-- Satu baris -->
-            <div class="endo-info">
-              <!-- NOMOR 6: kolom kiri -->
-              <p class="endo-brand">Brand A</p>
-              <!-- Nama brand -->
-              <p class="endo-deadline">Deadline 10 Des 2026</p>
-              <!-- Tanggal deadline -->
-            </div>
-            <div class="endo-meta">
-              <!-- Kolom kanan -->
-              <span class="endo-price">Rp 2.000.000</span>
-              <!-- NOMOR 7: harga -->
-              <span class="badge">9 hari lagi</span>
-              <!-- NOMOR 8: badge (default = ungu) -->
-              <select class="endo-status" aria-label="Status pembayaran">
-                <!-- NOMOR 9: dropdown -->
-                <option selected>Belum bayar</option>
-                <!-- Terpilih -->
-                <option>DP</option>
-                <option>Lunas</option>
-              </select>
-              <div class="endo-actions">
-                <!-- NOMOR 10: tombol -->
-                <button type="button" class="btn" data-act="ubah">Ubah</button>
-                <button type="button" class="btn btn--danger" data-act="hapus">
-                  Hapus
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ================= BARIS 2: Brand B (lunas) ================= -->
-          <div class="endo-row">
-            <div class="endo-info">
-              <p class="endo-brand">Brand B</p>
-              <p class="endo-deadline">Deadline 28 Nov 2026</p>
-            </div>
-            <div class="endo-meta">
-              <span class="endo-price">Rp 3.500.000</span>
-              <span class="badge badge--done">Sudah lunas</span>
-              <!-- badge--done = hijau -->
-              <select class="endo-status" aria-label="Status pembayaran">
-                <option>Belum bayar</option>
-                <option>DP</option>
-                <option selected>Lunas</option>
-              </select>
-              <div class="endo-actions">
-                <button type="button" class="btn" data-act="ubah">Ubah</button>
-                <button type="button" class="btn btn--danger" data-act="hapus">
-                  Hapus
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- ================= BARIS 3: Brand C (mendesak) ================= -->
-          <div class="endo-row">
-            <div class="endo-info">
-              <p class="endo-brand">Brand C</p>
-              <p class="endo-deadline">Deadline 3 Des 2026</p>
-            </div>
-            <div class="endo-meta">
-              <span class="endo-price">Rp 1.200.000</span>
-              <span class="badge badge--soon">2 hari lagi</span>
-              <!-- badge--soon = kuning -->
-              <select class="endo-status" aria-label="Status pembayaran">
-                <option>Belum bayar</option>
-                <option selected>DP</option>
-                <option>Lunas</option>
-              </select>
-              <div class="endo-actions">
-                <button type="button" class="btn" data-act="ubah">Ubah</button>
-                <button type="button" class="btn btn--danger" data-act="hapus">
-                  Hapus
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="endo"></div>
+        <!-- Wadah baris endorsement; diisi oleh EndorsementList.js (awalnya kosong) -->
       </div>
+      <!-- Akhir kartu -->
     </main>
-
+    <!-- Akhir pembungkus -->
     <script src="EndorsementList.js"></script>
-    <!-- JS eksternal: hanya untuk fungsi tombol, bukan tampilan -->
+    <!-- Diisi lewat index.html, baris ini hanya untuk membuka file sendirian -->
   </body>
 </html>

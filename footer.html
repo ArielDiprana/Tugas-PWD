@@ -4,10 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="footer.css" />
-
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      rel="stylesheet"
     />
     <!-- Memuat font Plus Jakarta Sans (tebal 400, 600, 800) -->
+    <link rel="stylesheet" href="footer.css" />
+    <!-- Menghubungkan file CSS footer -->
   </head>
   <body>
     <!-- ========================================================= -->
@@ -84,7 +87,9 @@
               </li>
 
               <!-- Link ke halaman rekap -->
-              <li><a href="#rekap-dan-data" class="footer-link">Rekap dan Data</a></li>
+              <li>
+                <a href="#rekap-dan-data" class="footer-link">Rekap dan Data</a>
+              </li>
 
               <!-- Penutup daftar -->
             </ul>
@@ -98,9 +103,7 @@
             <h2 class="footer-title">Mulai cepat</h2>
 
             <!-- Tombol utama (isi) untuk membuat konten baru -->
-            <a href="#konten-baru" class="btn btn--primary"
-              >Konten baru</a
-            >
+            <a href="#konten-baru" class="btn btn--primary">Konten baru</a>
 
             <!-- Tombol sekunder (outline) untuk membuat endorsement baru -->
             <a href="#endorsement-baru" class="btn btn--outline"
@@ -117,7 +120,9 @@
         <div class="site-footer__bottom">
           <!-- Teks hak cipta; ubah tahun sesuai kebutuhan -->
           <p class="footer-copy">
-            &copy; 2026 Content planner. Semua hak dilindungi.
+            &copy; <span id="tahun">2026</span> Content planner.
+            <!-- id="tahun" diisi otomatis oleh footer.js -->
+            Semua hak dilindungi.
           </p>
 
           <!-- Info platform yang didukung, ditampilkan sebagai chip kecil -->

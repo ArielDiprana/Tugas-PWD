@@ -1,231 +1,161 @@
-/* ===== 1. VARIABEL (:root) – ubah warna/ukuran cukup di sini ===== */
-:root {
-  /* Palet utama (diambil dari desain Content planner) */
-  --warna-navy: #1c2851;             /* biru tua: tombol utama, kartu "Sudah lunas", footer */
-  --warna-navy-gelap: #141d3d;       /* navy lebih gelap untuk hover */
-  --warna-biru: #2d3a73;             /* biru sedang: kartu "Konten mendesak" */
-  --warna-abu: #8f8f8f;              /* abu: kartu "Belum masuk" */
-  --warna-putih: #ffffff;            /* putih: kartu & modal */
+/* ==========================================================
+   MODAL & FORMULIR
+   Dipakai bersama oleh modal "Tambah konten" dan "Tambah endorsement"
+   supaya tampilannya sama persis.
+   ========================================================== */
 
-  /* Warna latar & permukaan */
-  --warna-latar: #eff0f7;            /* latar halaman (biru keabuan sangat muda) */
-  --warna-permukaan: #e8eaf3;        /* latar kotak kecil (seperti kotak "Alur produksi") */
-  --warna-garis: #cdd1e0;            /* warna border & pemisah */
-
-  /* Warna teks */
-  --warna-teks: #1c2851;             /* teks utama (navy, bukan hitam) */
-  --warna-teks-redup: #5d6584;       /* teks sekunder (label kecil, deadline) */
-
-  /* Fokus & bahaya */
-  --warna-fokus: #6f7fc4;            /* cincin fokus keyboard (biru muda) */
-  --warna-bahaya: #c8372d;           /* teks tombol Hapus */
-
-  /* Status pembayaran: latar + teks (mengikuti warna kartu ringkasan) */
-  --status-lunas-bg: var(--warna-navy);   --status-lunas-teks: #ffffff; /* Lunas = navy */
-  --status-dp-bg: var(--warna-biru);      --status-dp-teks: #ffffff;    /* DP = biru */
-  --status-belum-bg: var(--warna-abu);    --status-belum-teks: #ffffff; /* Belum lunas = abu */
-  --status-netral-bg: var(--warna-permukaan); --status-netral-teks: var(--warna-teks-redup); /* lencana "x hari lagi" */
-
-  /* Tipografi */
-  --font-utama: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* font + cadangan */
-  --ukuran-dasar: 14px;              /* ukuran teks standar */
-  --ukuran-kecil: 12px;              /* ukuran teks kecil */
-  --ukuran-judul: 16px;              /* ukuran judul */
-
-  /* Bentuk & jarak */
-  --radius-kecil: 12px;              /* sudut input & kotak kecil */
-  --radius-besar: 20px;              /* sudut kartu & modal (lebih bulat seperti desain) */
-  --radius-pil: 999px;               /* sudut bulat penuh (tombol & lencana) */
-  --jarak-1: 6px;                    /* jarak kecil */
-  --jarak-2: 12px;                   /* jarak sedang */
-  --jarak-3: 20px;                   /* jarak besar */
-  --bayangan-modal: 0 20px 50px rgba(28, 40, 81, 0.28); /* bayangan modal berwarna navy */
-
-  /* Animasi */
-  --durasi: 0.18s;                   /* kecepatan transisi */
-}
-
-/* ===== 2. RESET & DASAR ===== */
-* { box-sizing: border-box; }        /* lebar elemen sudah termasuk padding & border */
-body {
-  margin: 0;                         /* hapus margin bawaan browser */
-  padding: var(--jarak-3);           /* ruang di tepi halaman */
-  background: var(--warna-latar);    /* warna latar halaman */
-  color: var(--warna-teks);          /* warna teks default */
-  font-family: var(--font-utama);    /* font default */
-  font-size: var(--ukuran-dasar);    /* ukuran teks default */
-}
-
-/* ===== 3. TOMBOL (bentuk pil seperti desain) ===== */
-.tombol {
-  font: inherit;                     /* pakai font halaman, bukan font bawaan tombol */
-  font-weight: 600;                  /* teks tombol agak tebal */
-  padding: 10px 20px;                /* ruang dalam tombol */
-  border: 1px solid var(--warna-garis); /* garis tepi tipis */
-  border-radius: var(--radius-pil);  /* bentuk pil */
-  background: var(--warna-permukaan);/* latar biru keabuan muda (tombol sekunder) */
-  color: var(--warna-teks);          /* warna teks navy */
-  cursor: pointer;                   /* kursor tangan saat hover */
-  transition: background var(--durasi), border-color var(--durasi); /* perubahan warna halus */
-}
-.tombol:hover { background: var(--warna-garis); }  /* sedikit lebih gelap saat hover */
-.tombol:focus-visible {
-  outline: 3px solid var(--warna-fokus);  /* cincin fokus untuk pengguna keyboard */
-  outline-offset: 2px;                    /* jarak cincin dari tombol */
-}
-.tombol--utama {
-  background: var(--warna-navy);     /* latar navy */
-  border-color: var(--warna-navy);   /* tepi senada */
-  color: var(--warna-putih);         /* teks putih */
-}
-.tombol--utama:hover { background: var(--warna-navy-gelap); } /* navy lebih gelap saat hover */
-.tombol--kecil { padding: 5px 14px; font-size: var(--ukuran-kecil); background: var(--warna-putih); } /* varian kecil (Ubah/Hapus) */
-.tombol--bahaya { color: var(--warna-bahaya); } /* teks merah untuk Hapus */
-
-/* ===== 4. KARTU ENDORSEMENT ===== */
-.kartu-endorsement {
-  max-width: 860px;                  /* batas lebar kartu */
-  margin: 0 auto;                    /* tengah-kan kartu */
-  background: var(--warna-putih);    /* latar putih */
-  border: 1px solid var(--warna-garis); /* garis tepi */
-  border-radius: var(--radius-besar);   /* sudut membulat */
-  padding: var(--jarak-3);           /* ruang dalam */
-}
-.kartu-endorsement__kepala {
-  display: flex;                     /* susun judul & tombol sejajar */
-  justify-content: space-between;    /* judul kiri, tombol kanan */
-  align-items: center;               /* sejajar vertikal */
-  margin-bottom: var(--jarak-2);     /* jarak ke daftar */
-}
-.kartu-endorsement__judul { margin: 0; font-size: var(--ukuran-judul); font-weight: 700; } /* judul tebal seperti "Alur produksi" */
-
-/* ===== 5. BARIS DAFTAR ===== */
-.daftar-endorsement { list-style: none; margin: 0; padding: 0; } /* hapus bullet daftar */
-.baris {
-  display: flex;                     /* info kiri, aksi kanan */
-  justify-content: space-between;    /* pisahkan ke dua sisi */
-  align-items: center;               /* sejajar vertikal */
-  gap: var(--jarak-2);               /* jarak antar kolom */
-  padding: var(--jarak-2) 0;         /* ruang atas-bawah baris */
-  border-top: 1px solid var(--warna-garis); /* garis pemisah antar baris */
-}
-.baris__brand { margin: 0; font-weight: 700; }           /* nama brand tebal */
-.baris__deadline { margin: 2px 0 0; font-size: var(--ukuran-kecil); color: var(--warna-teks-redup); } /* deadline kecil & redup */
-.baris__aksi { display: flex; align-items: center; gap: var(--jarak-1); flex-wrap: wrap; justify-content: flex-end; } /* nominal+lencana+tombol; boleh turun baris di layar sempit */
-.baris__nominal { font-weight: 700; margin-right: var(--jarak-1); } /* nominal tebal */
-
-/* ===== 6. LENCANA (badge) ===== */
-.lencana {
-  padding: 4px 12px;                 /* ruang dalam lencana */
-  border-radius: var(--radius-pil);  /* bentuk pil */
-  font-size: var(--ukuran-kecil);    /* teks kecil */
-  font-weight: 600;                  /* sedikit tebal */
-  white-space: nowrap;               /* teks tidak patah baris */
-}
-.lencana--netral { background: var(--status-netral-bg); color: var(--status-netral-teks); } /* sisa hari */
-.lencana--belum  { background: var(--status-belum-bg);  color: var(--status-belum-teks); }  /* belum lunas */
-.lencana--dp     { background: var(--status-dp-bg);     color: var(--status-dp-teks); }     /* DP */
-.lencana--lunas  { background: var(--status-lunas-bg);  color: var(--status-lunas-teks); }  /* lunas */
-
-/* ===== 7. MODAL ===== */
+/* ===== Kotak modal ===== */
 .modal {
-  width: min(460px, calc(100% - 32px)); /* lebar 460px, tapi tidak melebihi layar HP */
-  padding: 0;                        /* padding diatur oleh anak elemen */
-  border: none;                      /* hapus border bawaan dialog */
-  border-radius: var(--radius-besar);/* sudut membulat */
-  background: var(--warna-putih);    /* latar putih */
-  color: var(--warna-teks);          /* warna teks (dialog tidak mewarisinya otomatis) */
-  box-shadow: var(--bayangan-modal); /* bayangan agar menonjol */
+  width: min(
+    460px,
+    calc(100% - 32px)
+  ); /* lebar 460px, tapi tidak melebihi layar HP */
+  padding: 0; /* padding diatur oleh bagian dalam */
+  border: none; /* hapus garis tepi bawaan dialog */
+  border-radius: 20px; /* sudut membulat */
+  background: #fff; /* latar putih */
+  color: var(--c-navy); /* warna teks (dialog tidak mewarisinya otomatis) */
+  font-family: var(--font-main); /* font sama dengan halaman */
+  box-shadow: 0 20px 50px rgba(27, 39, 72, 0.28); /* bayangan agar menonjol */
 }
-.modal[open] { animation: modal-masuk var(--durasi) ease-out; } /* animasi hanya saat dibuka */
-.modal::backdrop { background: rgba(20, 29, 61, 0.55); }        /* lapisan navy transparan di belakang modal */
+.modal[open] {
+  animation: modal-masuk 0.18s ease-out;
+} /* animasi halus hanya saat dibuka */
+.modal::backdrop {
+  background: rgba(18, 26, 51, 0.55);
+} /* lapisan gelap di belakang modal */
 @keyframes modal-masuk {
-  from { opacity: 0; transform: translateY(8px); } /* mulai transparan & agak turun */
-  to   { opacity: 1; transform: translateY(0); }   /* berakhir normal */
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  } /* mulai transparan & sedikit turun */
+  to {
+    opacity: 1;
+    transform: none;
+  } /* berakhir normal */
 }
-@media (prefers-reduced-motion: reduce) {
-  .modal[open] { animation: none; }  /* hormati pengguna yang mematikan animasi di sistemnya */
-}
+
+/* ===== Bagian-bagian modal ===== */
 .modal__kepala {
-  display: flex; justify-content: space-between; align-items: center; /* judul kiri, silang kanan */
-  padding: var(--jarak-3) var(--jarak-3) var(--jarak-2); /* ruang dalam kepala */
+  display: flex; /* judul dan tombol silang sejajar */
+  align-items: center; /* tengah secara vertikal */
+  justify-content: space-between; /* judul kiri, silang kanan */
+  padding: 20px 20px 12px; /* ruang dalam */
 }
-.modal__judul { margin: 0; font-size: var(--ukuran-judul); font-weight: 700; } /* judul modal */
+.modal__judul {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+} /* judul modal */
 .modal__tutup {
-  border: none; background: none;    /* tombol silang polos */
-  font-size: 24px; line-height: 1;   /* ukuran tanda × */
-  color: var(--warna-teks-redup);    /* abu kebiruan */
-  cursor: pointer;                   /* kursor tangan */
+  border: none; /* tombol silang polos */
+  background: none; /* tanpa latar */
+  font-size: 24px; /* ukuran tanda × */
+  line-height: 1; /* tinggi baris rapat */
+  color: var(--c-muted); /* abu */
+  cursor: pointer; /* kursor tangan */
 }
-.modal__tutup:hover { color: var(--warna-teks); } /* navy saat hover */
+.modal__tutup:hover {
+  color: var(--c-navy);
+} /* navy saat disorot */
 .modal__isi {
-  display: grid;                     /* susun isian ke bawah */
-  gap: var(--jarak-2);               /* jarak antar isian */
-  padding: var(--jarak-1) var(--jarak-3) var(--jarak-3); /* ruang dalam isi */
+  display: grid; /* isian tersusun ke bawah */
+  gap: 12px; /* jarak antar isian */
+  padding: 6px 20px 20px; /* ruang dalam */
 }
 .modal__kaki {
-  display: flex; justify-content: flex-end; gap: var(--jarak-1); /* tombol rata kanan */
-  padding: var(--jarak-2) var(--jarak-3);  /* ruang dalam kaki */
-  border-top: 1px solid var(--warna-garis);/* garis pemisah dari isi */
+  display: flex; /* tombol sejajar */
+  justify-content: flex-end; /* rata kanan */
+  gap: 8px; /* jarak antartombol */
+  padding: 12px 20px; /* ruang dalam */
+  border-top: 1px solid var(--c-line); /* garis pemisah */
 }
 
-/* ===== 8. FORMULIR ===== */
-.bidang { display: grid; gap: var(--jarak-1); margin: 0; } /* label di atas input */
-.bidang--kelompok { border: none; padding: 0; min-width: 0; } /* fieldset tanpa border bawaan */
-.bidang__label { font-size: var(--ukuran-kecil); font-weight: 600; color: var(--warna-teks-redup); padding: 0; } /* label kecil */
+/* ===== Isian formulir ===== */
+.bidang {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+} /* label di atas, input di bawah */
+.bidang--kelompok {
+  border: none;
+  padding: 0;
+  min-width: 0;
+} /* fieldset tanpa garis bawaan */
+.bidang__label {
+  padding: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--c-muted);
+} /* tulisan label kecil */
 .bidang__input {
-  width: 100%;                       /* penuh selebar kolom */
-  font: inherit;                     /* samakan font */
-  padding: 11px 14px;                /* ruang dalam input */
-  border: 1px solid var(--warna-garis); /* garis tepi */
-  border-radius: var(--radius-kecil);   /* sudut membulat */
-  background: var(--warna-putih);    /* latar putih */
-  color: inherit;                    /* warna teks sama */
+  width: 100%; /* selebar kolom */
+  font: inherit; /* samakan font */
+  padding: 11px 14px; /* ruang dalam input */
+  border: 1px solid var(--c-line); /* garis tepi */
+  border-radius: 12px; /* sudut membulat */
+  background: #fff; /* latar putih */
+  color: inherit; /* warna teks sama */
 }
 .bidang__input:focus {
-  outline: none;                     /* hapus outline bawaan, diganti di bawah */
-  border-color: var(--warna-navy);   /* tepi navy */
-  box-shadow: 0 0 0 3px rgba(28, 40, 81, 0.15); /* cincin halus saat fokus */
+  outline: none; /* hapus garis fokus bawaan */
+  border-color: var(--c-navy); /* tepi navy saat diisi */
+  box-shadow: 0 0 0 3px rgba(27, 39, 72, 0.15); /* cincin halus */
 }
-.bidang__input:user-invalid { border-color: var(--warna-bahaya); } /* tepi merah jika diisi salah */
 
 /* Input dengan awalan "Rp" */
-.input-awalan { position: relative; }  /* acuan posisi untuk tulisan Rp */
+.input-awalan {
+  position: relative;
+} /* acuan posisi tulisan Rp */
 .input-awalan__teks {
-  position: absolute; left: 14px; top: 50%; transform: translateY(-50%); /* letak Rp di kiri, tengah vertikal */
-  font-weight: 600;                  /* Rp sedikit tebal */
-  color: var(--warna-teks-redup);    /* abu kebiruan */
-  pointer-events: none;              /* klik menembus ke input */
+  position: absolute; /* diletakkan di atas input */
+  left: 14px; /* jarak dari kiri */
+  top: 50%; /* tengah vertikal */
+  transform: translateY(-50%); /* koreksi agar tepat di tengah */
+  font-weight: 700; /* tebal */
+  color: var(--c-muted); /* abu */
+  pointer-events: none; /* klik menembus ke input */
 }
-.input-awalan__input { padding-left: 42px; } /* beri ruang agar teks tidak menimpa "Rp" */
+.input-awalan__input {
+  padding-left: 42px;
+} /* beri ruang agar angka tidak menimpa "Rp" */
 
-/* ===== 9. PILIHAN STATUS (radio tampil seperti tombol) ===== */
-.pilihan { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--jarak-1); } /* tiga kolom sama lebar */
+/* ===== Pilihan status (radio tampil seperti tombol) ===== */
+.pilihan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+} /* tiga kolom sama lebar */
 .pilihan__radio {
-  position: absolute;                /* keluarkan dari alur layout */
-  opacity: 0;                        /* sembunyikan, tapi tetap bisa difokus keyboard */
-  pointer-events: none;              /* klik ditangani oleh label */
-}
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+} /* bulatan radio disembunyikan */
 .pilihan__label {
-  display: block; text-align: center; /* teks di tengah */
-  padding: 10px 6px;                 /* ruang dalam */
-  border: 1px solid var(--warna-garis); /* tepi default */
-  border-radius: var(--radius-pil);  /* bentuk pil */
-  background: var(--warna-permukaan);/* latar default biru keabuan muda */
-  font-weight: 600;                  /* teks agak tebal */
-  cursor: pointer;                   /* kursor tangan */
-  transition: background var(--durasi), color var(--durasi); /* perubahan halus */
+  display: block; /* label jadi kotak */
+  padding: 10px 6px; /* ruang dalam */
+  text-align: center; /* tulisan di tengah */
+  font-size: 0.85rem; /* ukuran teks */
+  font-weight: 700; /* tebal */
+  background: var(--c-soft); /* latar saat belum dipilih */
+  border: 1px solid var(--c-line); /* garis tepi */
+  border-radius: var(--radius-pill); /* bentuk kapsul */
+  cursor: pointer; /* kursor tangan */
 }
-.pilihan__label:hover { border-color: var(--warna-teks-redup); } /* tepi lebih gelap saat hover */
-.pilihan__radio:focus-visible + .pilihan__label { outline: 3px solid var(--warna-fokus); outline-offset: 2px; } /* cincin fokus via keyboard */
-
-/* Saat terpilih: label terisi penuh dengan warna status (seperti kartu ringkasan) */
-.pilihan__radio:checked + .pilihan__label--belum { background: var(--status-belum-bg); border-color: var(--status-belum-bg); color: var(--status-belum-teks); }
-.pilihan__radio:checked + .pilihan__label--dp    { background: var(--status-dp-bg);    border-color: var(--status-dp-bg);    color: var(--status-dp-teks); }
-.pilihan__radio:checked + .pilihan__label--lunas { background: var(--status-lunas-bg); border-color: var(--status-lunas-bg); color: var(--status-lunas-teks); }
-
-/* ===== 10. RESPONSIF ===== */
-@media (max-width: 600px) {
-  .baris { flex-direction: column; align-items: flex-start; } /* di HP, info & aksi ditumpuk */
-  .baris__aksi { justify-content: flex-start; }               /* aksi rata kiri */
-}
+.pilihan__radio:focus-visible + .pilihan__label {
+  outline: 3px solid var(--c-grey);
+  outline-offset: 2px;
+} /* garis fokus keyboard */
+.pilihan__radio:checked + .pilihan__label {
+  background: var(--c-navy);
+  border-color: var(--c-navy);
+  color: #fff;
+} /* terpilih: navy */
+.pilihan__radio:checked + .pilihan__label--belum {
+  background: var(--c-grey);
+  border-color: var(--c-grey);
+} /* Belum bayar: abu */
+.pilihan__radio:checked + .pilihan__label--dp {
+  background: var(--c-blue);
+  border-color: var(--c-blue);
+} /* DP: biru */
