@@ -1,148 +1,185 @@
-<!DOCTYPE html>
+<!doctype html>
 <!-- Deklarasi bahwa dokumen ini memakai standar HTML5 -->
 <html lang="id">
-<!-- Elemen akar halaman; lang="id" memberi tahu browser bahwa bahasanya Indonesia -->
-<head>
-  <!-- Bagian kepala: info halaman yang tidak tampil di layar -->
-  <meta charset="UTF-8">
-  <!-- Encoding UTF-8 agar karakter seperti "Rp" dan tanda baca tampil benar -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Membuat layout responsif di layar HP -->
-  <title>Content Planner – Endorsement</title>
-  <!-- Judul yang tampil di tab browser -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <!-- Mempercepat koneksi ke server Google Fonts -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Mempercepat unduhan file font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Memuat font Inter (sama seperti tampilan di gambar) -->
-  <link rel="stylesheet" href="TambahEndorsment.css">
-  <!-- Menghubungkan file CSS eksternal -->
-</head>
-<body>
-  <!-- Bagian isi: semua yang tampil di layar -->
-
-  <section class="kartu-endorsement">
-    <!-- Kartu pembungkus seluruh bagian Endorsement -->
-
-    <header class="kartu-endorsement__kepala">
-      <!-- Baris judul + tombol tambah -->
-      <h2 class="kartu-endorsement__judul">Endorsement</h2>
+  <!-- Elemen akar halaman; lang="id" memberi tahu browser bahwa bahasanya Indonesia -->
+  <head>
+    <!-- Bagian kepala: info halaman yang tidak tampil di layar -->
+    <meta charset="UTF-8" />
+    <!-- Encoding UTF-8 agar karakter seperti "Rp" dan tanda baca tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Membuat layout responsif di layar HP -->
+    <title>Content Planner – Endorsement</title>
+    <!-- Judul yang tampil di tab browser -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Mempercepat koneksi ke server Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Mempercepat unduhan file font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Memuat font Inter (sama seperti tampilan di gambar) -->
+    <link rel="stylesheet" href="TambahEndorsment.css" />
+    <!-- Menghubungkan file CSS eksternal -->
+  </head>
+  <body>
+    <header class="judul-baris">
+      <!-- Baris judul: judul di kiri, tombol di kanan -->
+      <h2 class="judul-seksi">Endorsement</h2>
       <!-- Judul bagian -->
-      <button type="button" class="tombol tombol--utama" data-buka-modal="modal-endorsement">
-        <!-- Tombol pembuka modal; data-buka-modal berisi id modal yang akan dibuka oleh JS -->
+      <button type="button" class="tombol tombol--utama" id="addE">
         + Endorsement baru
       </button>
+      <!-- Tombol pembuka modal; id dipakai TambahEndorsment.js -->
     </header>
+    <!-- Akhir baris judul -->
 
-    <ul class="daftar-endorsement">
-      <!-- Daftar baris endorsement (contoh data statis) -->
-      <li class="baris">
-        <!-- Satu baris endorsement -->
-        <div class="baris__info">
-          <!-- Kolom kiri: nama brand + deadline -->
-          <p class="baris__brand">Brand A</p>
-          <!-- Nama brand -->
-          <p class="baris__deadline">Deadline 10 Des 2026</p>
-          <!-- Tanggal deadline -->
-        </div>
-        <div class="baris__aksi">
-          <!-- Kolom kanan: nominal, sisa hari, status, tombol -->
-          <span class="baris__nominal">Rp 2.000.000</span>
-          <!-- Nominal endorsement -->
-          <span class="lencana lencana--netral">9 hari lagi</span>
-          <!-- Lencana sisa hari -->
-          <span class="lencana lencana--belum">Belum bayar</span>
-          <!-- Lencana status pembayaran -->
-          <button type="button" class="tombol tombol--kecil">Ubah</button>
-          <!-- Tombol ubah (nanti bisa membuka modal yang sama) -->
-          <button type="button" class="tombol tombol--kecil tombol--bahaya">Hapus</button>
-          <!-- Tombol hapus -->
-        </div>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ================= MODAL ================= -->
-  <dialog id="modal-endorsement" class="modal" aria-labelledby="modal-judul">
-    <!-- <dialog>: elemen modal bawaan HTML. Otomatis ada backdrop gelap & tombol Esc untuk menutup. aria-labelledby menautkan ke judulnya untuk screen reader -->
-
-    <form method="dialog" class="modal__form" id="form-endorsement">
-      <!-- method="dialog" membuat tombol submit menutup modal tanpa reload halaman -->
-
-      <header class="modal__kepala">
-        <!-- Kepala modal -->
-        <h3 id="modal-judul" class="modal__judul">Endorsement baru</h3>
-        <!-- Judul modal -->
-        <button type="button" class="modal__tutup" data-tutup-modal aria-label="Tutup">&times;</button>
-        <!-- Tombol silang; data-tutup-modal dibaca JS untuk menutup modal -->
-      </header>
-
-      <div class="modal__isi">
-        <!-- Area isian formulir -->
-
-        <div class="bidang">
-          <!-- Pembungkus satu isian: label + input -->
-          <label class="bidang__label" for="nama-brand">Nama brand</label>
-          <!-- Label; atribut for harus sama dengan id input agar klik label memfokuskan input -->
-          <input class="bidang__input" type="text" id="nama-brand" name="nama_brand" placeholder="Contoh: Brand A" required>
-          <!-- Input teks nama brand; required = wajib diisi -->
-        </div>
-
-        <div class="bidang">
-          <label class="bidang__label" for="nominal">Nominal</label>
-          <!-- Label nominal -->
-          <div class="input-awalan">
-            <!-- Pembungkus agar tulisan "Rp" menempel di dalam kolom input -->
-            <span class="input-awalan__teks">Rp</span>
-            <!-- Awalan mata uang (hanya tampilan) -->
-            <input class="bidang__input input-awalan__input" type="number" id="nominal" name="nominal" min="0" step="1000" inputmode="numeric" placeholder="2000000" required>
-            <!-- Input angka; min=0 melarang minus, step=1000 loncat per seribu, inputmode memunculkan keypad angka di HP -->
+    <!-- ================= MODAL ENDORSEMENT ================= -->
+    <dialog
+      id="modal-endorsement"
+      class="modal"
+      aria-labelledby="endo-modal-judul"
+    >
+      <!-- <dialog> = modal bawaan HTML -->
+      <form class="modal__form" id="form-endorsement">
+        <!-- Form; pengiriman ditangani TambahEndorsment.js -->
+        <input type="hidden" id="endo-id" value="" />
+        <!-- Kosong = tambah baru; berisi angka = sedang mengubah data itu -->
+        <header class="modal__kepala">
+          <!-- Kepala modal -->
+          <h3 id="endo-modal-judul" class="modal__judul">Endorsement baru</h3>
+          <!-- Judul modal (berubah jadi "Ubah endorsement" saat edit) -->
+          <button
+            type="button"
+            class="modal__tutup"
+            id="endo-tutup"
+            aria-label="Tutup"
+          >
+            &times;
+          </button>
+          <!-- Tombol silang -->
+        </header>
+        <!-- Akhir kepala -->
+        <div class="modal__isi">
+          <!-- Area isian -->
+          <div class="bidang">
+            <!-- Isian 1: nama brand -->
+            <label class="bidang__label" for="form-brand">Nama brand</label>
+            <!-- Label -->
+            <input
+              class="bidang__input"
+              type="text"
+              id="form-brand"
+              placeholder="Contoh: Brand A"
+              maxlength="60"
+              required
+            />
+            <!-- Input teks wajib diisi -->
           </div>
-        </div>
-
-        <div class="bidang">
-          <label class="bidang__label" for="deadline">Deadline</label>
-          <!-- Label deadline -->
-          <input class="bidang__input" type="date" id="deadline" name="deadline" required>
-          <!-- type="date" otomatis menampilkan kalender bawaan browser -->
-        </div>
-
-        <fieldset class="bidang bidang--kelompok">
-          <!-- fieldset mengelompokkan beberapa pilihan yang saling terkait -->
-          <legend class="bidang__label">Status pembayaran</legend>
-          <!-- legend = judul fieldset -->
-
-          <div class="pilihan">
-            <!-- Pembungkus tiga pilihan status (tampil seperti tombol segmen) -->
-
-            <input class="pilihan__radio" type="radio" id="status-belum" name="status" value="belum" checked>
-            <!-- Radio "Belum lunas" (terpilih default). Radio disembunyikan lewat CSS, yang tampil adalah label di bawahnya -->
-            <label class="pilihan__label pilihan__label--belum" for="status-belum">Belum lunas</label>
-            <!-- Label yang diklik pengguna -->
-
-            <input class="pilihan__radio" type="radio" id="status-dp" name="status" value="dp">
-            <!-- Radio "DP"; name sama = hanya satu yang bisa dipilih -->
-            <label class="pilihan__label pilihan__label--dp" for="status-dp">DP</label>
-
-            <input class="pilihan__radio" type="radio" id="status-lunas" name="status" value="lunas">
-            <!-- Radio "Lunas" -->
-            <label class="pilihan__label pilihan__label--lunas" for="status-lunas">Lunas</label>
+          <!-- Akhir isian 1 -->
+          <div class="bidang">
+            <!-- Isian 2: nominal -->
+            <label class="bidang__label" for="form-nominal">Nominal</label>
+            <!-- Label -->
+            <div class="input-awalan">
+              <!-- Pembungkus agar "Rp" menempel di dalam kolom -->
+              <span class="input-awalan__teks">Rp</span>
+              <!-- Tulisan Rp -->
+              <input
+                class="bidang__input input-awalan__input"
+                type="number"
+                id="form-nominal"
+                min="1"
+                step="1"
+                placeholder="2000000"
+                required
+              />
+              <!-- Input angka (minimal 1) -->
+            </div>
+            <!-- Akhir pembungkus -->
           </div>
-        </fieldset>
-      </div>
-
-      <footer class="modal__kaki">
-        <!-- Kaki modal: tombol aksi -->
-        <button type="button" class="tombol" data-tutup-modal>Batal</button>
-        <!-- Tombol batal menutup modal -->
-        <button type="submit" class="tombol tombol--utama">Simpan endorsement</button>
-        <!-- Tombol simpan; mengirim form (validasi required berjalan otomatis) -->
-      </footer>
-    </form>
-  </dialog>
-
-  <script src="TambahEndorsment.js"></script>
-  <!-- JS eksternal, diletakkan di akhir body agar HTML dimuat lebih dulu -->
-</body>
+          <!-- Akhir isian 2 -->
+          <div class="bidang">
+            <!-- Isian 3: deadline -->
+            <label class="bidang__label" for="form-deadline">Deadline</label>
+            <!-- Label -->
+            <input
+              class="bidang__input"
+              type="date"
+              id="form-deadline"
+              required
+            />
+            <!-- Pilih tanggal -->
+          </div>
+          <!-- Akhir isian 3 -->
+          <fieldset class="bidang bidang--kelompok">
+            <!-- Isian 4: status pembayaran -->
+            <legend class="bidang__label">Status pembayaran</legend>
+            <!-- Judul kelompok -->
+            <div class="pilihan">
+              <!-- Tiga pilihan tampil seperti tombol -->
+              <input
+                class="pilihan__radio"
+                type="radio"
+                id="status-belum"
+                name="status"
+                value="belum"
+                checked
+              />
+              <!-- Pilihan 1 (terpilih awal) -->
+              <label
+                class="pilihan__label pilihan__label--belum"
+                for="status-belum"
+                >Belum bayar</label
+              >
+              <!-- Tulisan pilihan 1 -->
+              <input
+                class="pilihan__radio"
+                type="radio"
+                id="status-dp"
+                name="status"
+                value="dp"
+              />
+              <!-- Pilihan 2 -->
+              <label class="pilihan__label pilihan__label--dp" for="status-dp"
+                >DP</label
+              >
+              <!-- Tulisan pilihan 2 -->
+              <input
+                class="pilihan__radio"
+                type="radio"
+                id="status-lunas"
+                name="status"
+                value="lunas"
+              />
+              <!-- Pilihan 3 -->
+              <label
+                class="pilihan__label pilihan__label--lunas"
+                for="status-lunas"
+                >Lunas</label
+              >
+              <!-- Tulisan pilihan 3 -->
+            </div>
+            <!-- Akhir pilihan -->
+          </fieldset>
+          <!-- Akhir isian 4 -->
+        </div>
+        <!-- Akhir area isian -->
+        <footer class="modal__kaki">
+          <!-- Kaki modal: tombol aksi -->
+          <button type="button" class="tombol" id="endo-batal">Batal</button>
+          <!-- Tombol batal -->
+          <button type="submit" class="tombol tombol--utama" id="endo-simpan">
+            Simpan endorsement
+          </button>
+          <!-- Tombol simpan -->
+        </footer>
+        <!-- Akhir kaki -->
+      </form>
+      <!-- Akhir form -->
+    </dialog>
+    <!-- Akhir modal -->
+    <script src="TambahEndorsment.js"></script>
+    <!-- Diisi lewat index.html, baris ini hanya untuk membuka file sendirian -->
+  </body>
 </html>

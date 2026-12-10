@@ -1,64 +1,11 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #ffffff;
-  font-family: "Segoe UI", Arial, sans-serif;
-}
-
-/* Pembungkus: bingkai luar berwarna biru */
-.tombol-wrapper {
-  position: relative;
-  display: inline-block;
-  padding: 6px;
-  border: 2px solid #1c1a3a;
-  border-radius: 16px;
-}
-
-/* Badge angka di pojok kiri atas */
-.badge {
-  position: absolute;
-  top: -12px;
-  left: -12px;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #1d6fe0;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-}
-
-/* Tombol di dalam bingkai */
+/* ===== TOMBOL RESET DATA (di sebelah navbar) ===== */
 .btn-reset {
-  padding: 10px 22px;
-  background-color: #ffffff;
-  color: #1a1a1a;
-  font-size: 14px;
-  font-weight: 600;
-  border: 1px solid #d5d9e0;
-  border-radius: 10px;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+  flex: none; /* ukuran tombol tetap, tidak ikut menyusut */
+  white-space: nowrap; /* tulisan tidak turun baris */
 }
-
 .btn-reset:hover {
-  background-color: #eaf2ff;
-  border-color: #1d6fe0;
-}
-
-.btn-reset:active {
-  background-color: #d6e6ff;
+  border-color: var(
+    --c-danger
+  ); /* garis tepi merah saat disorot (tanda hati-hati) */
+  color: var(--c-danger); /* tulisan merah saat disorot */
 }

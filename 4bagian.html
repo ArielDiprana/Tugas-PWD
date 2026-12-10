@@ -1,65 +1,153 @@
-<!DOCTYPE html> <!-- Memberitahu browser bahwa ini dokumen HTML5 -->
-<html lang="id"> <!-- Elemen akar; bahasa Indonesia -->
-<head> <!-- Informasi halaman (tidak tampil di layar) -->
-  <meta charset="UTF-8"> <!-- Encoding UTF-8 -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Agar responsif di HP -->
-  <title>Content Planner - Ringkasan</title> <!-- Judul tab browser -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Mempercepat koneksi ke Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet"> <!-- Memuat font Plus Jakarta Sans -->
-  <link rel="stylesheet" href="4bagian.css"> <!-- Menghubungkan file CSS -->
-</head> <!-- Akhir head -->
-<body> <!-- Isi halaman -->
+<!doctype html>
+<!-- Memberitahu browser bahwa ini dokumen HTML5 -->
+<html lang="id">
+  <!-- Elemen akar; bahasa Indonesia -->
+  <head>
+    <!-- Informasi halaman (tidak tampil di layar) -->
+    <meta charset="UTF-8" />
+    <!-- Encoding UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Agar responsif di HP -->
+    <title>Content Planner - Ringkasan</title>
+    <!-- Judul tab browser -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Mempercepat koneksi ke Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Memuat font Plus Jakarta Sans -->
+    <link rel="stylesheet" href="4bagian.css" />
+    <!-- Menghubungkan file CSS -->
+  </head>
+  <!-- Akhir head -->
+  <body>
+    <!-- Isi halaman -->
 
-  <!-- Kumpulan ikon SVG (disembunyikan); dipakai ulang lewat <use> agar kode tidak berulang -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"> <!-- SVG tak terlihat, hanya tempat menyimpan ikon -->
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol> <!-- Ikon centang -->
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol> <!-- Ikon jam: lingkaran + jarum -->
-    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3L22 20H2L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol> <!-- Ikon peringatan: segitiga + tanda seru -->
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol> <!-- Ikon play -->
-  </svg> <!-- Akhir kumpulan ikon -->
+    <!-- Kumpulan ikon SVG (disembunyikan); dipakai ulang lewat <use> agar kode tidak berulang -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <!-- SVG tak terlihat, hanya tempat menyimpan ikon -->
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M4 12.5l5 5L20 6.5" />
+      </symbol>
+      <!-- Ikon centang -->
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <!-- Ikon jam: lingkaran + jarum -->
+      <symbol id="i-warn" viewBox="0 0 24 24">
+        <path d="M12 3L22 20H2L12 3z" />
+        <path d="M12 10v4M12 17h.01" />
+      </symbol>
+      <!-- Ikon peringatan: segitiga + tanda seru -->
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M7 4.5l12 7.5-12 7.5z" />
+      </symbol>
+      <!-- Ikon play -->
+    </svg>
+    <!-- Akhir kumpulan ikon -->
 
-  <main class="container"> <!-- Pembungkus utama, lebar terbatas dan rata tengah -->
-    <section class="stats" aria-label="Ringkasan"> <!-- Grid 4 kartu -->
+    <main class="container">
+      <!-- Pembungkus utama, lebar terbatas dan rata tengah -->
+      <section class="stats" aria-label="Ringkasan">
+        <!-- Grid 4 kartu -->
 
-      <article class="card card--lunas"> <!-- Kartu 1; modifier menentukan warna -->
-        <span class="card__icon"><svg class="icon"><use href="#i-check"/></svg></span> <!-- Kotak ikon kecil di kiri atas -->
-        <div class="card__info"> <!-- Wadah label dan angka -->
-          <p class="card__label">Sudah lunas</p> <!-- Judul kartu -->
-          <p class="card__value"><span class="card__rp">Rp</span> <span id="val-lunas">0</span></p> <!-- Nominal; id dipakai JS untuk mengisi angka -->
-        </div> <!-- Akhir wadah info -->
-        <svg class="icon card__mark" aria-hidden="true"><use href="#i-check"/></svg> <!-- Ikon besar samar di pojok kanan bawah -->
-      </article> <!-- Akhir kartu 1 -->
+        <article class="card card--lunas">
+          <!-- Kartu 1; modifier menentukan warna -->
+          <span class="card__icon"
+            ><svg class="icon"><use href="#i-check" /></svg
+          ></span>
+          <!-- Kotak ikon kecil di kiri atas -->
+          <div class="card__info">
+            <!-- Wadah label dan angka -->
+            <p class="card__label">Sudah lunas</p>
+            <!-- Judul kartu -->
+            <p class="card__value">
+              <span class="card__rp">Rp</span> <span id="val-lunas">0</span>
+            </p>
+            <!-- Nominal; id dipakai JS untuk mengisi angka -->
+          </div>
+          <!-- Akhir wadah info -->
+          <svg class="icon card__mark" aria-hidden="true">
+            <use href="#i-check" />
+          </svg>
+          <!-- Ikon besar samar di pojok kanan bawah -->
+        </article>
+        <!-- Akhir kartu 1 -->
 
-      <article class="card card--belum"> <!-- Kartu 2 -->
-        <span class="card__icon"><svg class="icon"><use href="#i-clock"/></svg></span> <!-- Ikon jam -->
-        <div class="card__info"> <!-- Wadah label dan angka -->
-          <p class="card__label">Belum masuk</p> <!-- Judul kartu -->
-          <p class="card__value"><span class="card__rp">Rp</span> <span id="val-belum">0</span></p> <!-- Nominal belum diterima -->
-        </div> <!-- Akhir wadah info -->
-        <svg class="icon card__mark" aria-hidden="true"><use href="#i-clock"/></svg> <!-- Ikon besar samar -->
-      </article> <!-- Akhir kartu 2 -->
+        <article class="card card--belum">
+          <!-- Kartu 2 -->
+          <span class="card__icon"
+            ><svg class="icon"><use href="#i-clock" /></svg
+          ></span>
+          <!-- Ikon jam -->
+          <div class="card__info">
+            <!-- Wadah label dan angka -->
+            <p class="card__label">Belum masuk</p>
+            <!-- Judul kartu -->
+            <p class="card__value">
+              <span class="card__rp">Rp</span> <span id="val-belum">0</span>
+            </p>
+            <!-- Nominal belum diterima -->
+          </div>
+          <!-- Akhir wadah info -->
+          <svg class="icon card__mark" aria-hidden="true">
+            <use href="#i-clock" />
+          </svg>
+          <!-- Ikon besar samar -->
+        </article>
+        <!-- Akhir kartu 2 -->
 
-      <article class="card card--mendesak"> <!-- Kartu 3 -->
-        <span class="card__icon"><svg class="icon"><use href="#i-warn"/></svg></span> <!-- Ikon peringatan -->
-        <div class="card__info"> <!-- Wadah label dan angka -->
-          <p class="card__label">Konten mendesak</p> <!-- Judul kartu -->
-          <p class="card__value"><span id="val-mendesak">0</span></p> <!-- Jumlah konten mendesak (tanpa Rp) -->
-        </div> <!-- Akhir wadah info -->
-        <svg class="icon card__mark" aria-hidden="true"><use href="#i-warn"/></svg> <!-- Ikon besar samar -->
-      </article> <!-- Akhir kartu 3 -->
+        <article class="card card--mendesak">
+          <!-- Kartu 3 -->
+          <span class="card__icon"
+            ><svg class="icon"><use href="#i-warn" /></svg
+          ></span>
+          <!-- Ikon peringatan -->
+          <div class="card__info">
+            <!-- Wadah label dan angka -->
+            <p class="card__label">Konten mendesak</p>
+            <!-- Judul kartu -->
+            <p class="card__value"><span id="val-mendesak">0</span></p>
+            <!-- Jumlah konten mendesak (tanpa Rp) -->
+          </div>
+          <!-- Akhir wadah info -->
+          <svg class="icon card__mark" aria-hidden="true">
+            <use href="#i-warn" />
+          </svg>
+          <!-- Ikon besar samar -->
+        </article>
+        <!-- Akhir kartu 3 -->
 
-      <article class="card card--tayang"> <!-- Kartu 4 -->
-        <span class="card__icon"><svg class="icon"><use href="#i-play"/></svg></span> <!-- Ikon play -->
-        <div class="card__info"> <!-- Wadah label dan angka -->
-          <p class="card__label">Sudah tayang</p> <!-- Judul kartu -->
-          <p class="card__value"><span id="val-tayang">0</span></p> <!-- Jumlah konten tayang -->
-        </div> <!-- Akhir wadah info -->
-        <svg class="icon card__mark" aria-hidden="true"><use href="#i-play"/></svg> <!-- Ikon besar samar -->
-      </article> <!-- Akhir kartu 4 -->
+        <article class="card card--tayang">
+          <!-- Kartu 4 -->
+          <span class="card__icon"
+            ><svg class="icon"><use href="#i-play" /></svg
+          ></span>
+          <!-- Ikon play -->
+          <div class="card__info">
+            <!-- Wadah label dan angka -->
+            <p class="card__label">Sudah tayang</p>
+            <!-- Judul kartu -->
+            <p class="card__value"><span id="val-tayang">0</span></p>
+            <!-- Jumlah konten tayang -->
+          </div>
+          <!-- Akhir wadah info -->
+          <svg class="icon card__mark" aria-hidden="true">
+            <use href="#i-play" />
+          </svg>
+          <!-- Ikon besar samar -->
+        </article>
+        <!-- Akhir kartu 4 -->
+      </section>
+      <!-- Akhir grid kartu -->
+    </main>
+    <!-- Akhir pembungkus utama -->
 
-    </section> <!-- Akhir grid kartu -->
-  </main> <!-- Akhir pembungkus utama -->
-
-  <script src="4bagian.js"></script> <!-- JavaScript eksternal, di akhir agar HTML dimuat lebih dulu -->
-</body> <!-- Akhir body -->
-</html> <!-- Akhir dokumen -->
+    <script src="4bagian.js"></script>
+    <!-- JavaScript eksternal, di akhir agar HTML dimuat lebih dulu -->
+  </body>
+  <!-- Akhir body -->
+</html>
+<!-- Akhir dokumen -->

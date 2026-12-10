@@ -1,18 +1,10 @@
-body,
-.site-footer {
-  font-family: "Times New Roman", Times, serif;
-}
-
-.btn {
-  font-family: inherit;
-}
 /* ===== PEMBUNGKUS & VARIABEL KHUSUS FOOTER ===== */
 .site-footer {
-  --navy-900: #1b2551; /* warna navy gelap: latar footer */
-  --navy-700: #2a3a6b; /* warna navy sedang: hover tombol outline */
+  --navy-900: var(--c-navy); /* warna navy gelap: latar footer */
+  --navy-700: var(--c-blue); /* warna navy sedang: hover tombol outline */
   --white: #ffffff; /* warna putih: teks dan tombol utama */
   --muted: #b7bfd6; /* warna teks lembut di atas latar gelap */
-  --chip-bg: #e9ecf3; /* warna latar chip dan hover tombol */
+  --chip-bg: var(--c-soft); /* warna latar chip dan hover tombol */
   --line: rgba(255, 255, 255, 0.15); /* warna garis pemisah tipis */
   --space-xs: 8px; /* jarak sangat kecil */
   --space-sm: 12px; /* jarak kecil */

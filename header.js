@@ -1,15 +1,21 @@
-// Ambil tombol "Konten baru" dari HTML berdasarkan id-nya
-const tombolKonten = document.getElementById("btn-konten");
+/* ===== HEADER =====
+   Tombol "Konten baru" dan "Endorsement baru" di kartu header membuka form masing-masing.
+*/
 
-// Ambil tombol "Endorsement baru" dari HTML berdasarkan id-nya
-const tombolEndorsement = document.getElementById("btn-endorsement");
+// Dipanggil sekali oleh app.js.
+function mulaiHeader() {
+  const tombolKonten = document.getElementById("btn-konten"); // tombol "Konten baru"
+  const tombolEndorsement = document.getElementById("btn-endorsement"); // tombol "Endorsement baru"
 
-// Saat tombol "Konten baru" diklik, jalankan fungsi di dalam kurung
-tombolKonten.addEventListener("click", function () {
-  alert("Form konten baru akan dibuka."); // Tampilkan pesan pop-up
-});
+  tombolKonten.addEventListener("click", function (event) {
+    // saat tombol konten diklik
+    event.preventDefault(); // batalkan perilaku link (agar halaman tidak lompat)
+    bukaFormKonten(); // buka form konten baru
+  });
 
-// Saat tombol "Endorsement baru" diklik, jalankan fungsi di dalam kurung
-tombolEndorsement.addEventListener("click", function () {
-  alert("Form endorsement baru akan dibuka."); // Tampilkan pesan pop-up
-});
+  tombolEndorsement.addEventListener("click", function (event) {
+    // saat tombol endorsement diklik
+    event.preventDefault(); // batalkan perilaku link
+    bukaFormEndorsement(); // buka form endorsement baru
+  });
+}

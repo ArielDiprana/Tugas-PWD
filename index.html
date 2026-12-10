@@ -1,47 +1,153 @@
 <!doctype html>
+<!-- Memberi tahu browser bahwa ini dokumen HTML5 -->
 <html lang="id">
+  <!-- Elemen akar halaman; bahasa Indonesia -->
   <head>
+    <!-- Informasi halaman (tidak tampil di layar) -->
     <meta charset="UTF-8" />
+    <!-- Encoding UTF-8 agar huruf & simbol tampil benar -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Responsif di layar HP -->
     <title>Content Planner</title>
+    <!-- Judul di tab browser -->
 
     <!-- Font Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Mempercepat koneksi ke Google Fonts -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Mempercepat unduhan file font -->
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <!-- Memuat font Plus Jakarta Sans -->
 
-    <!-- Global CSS dimuat lebih dulu, lalu CSS masing-masing komponen -->
+    <!-- global.css dimuat paling awal (warna & ukuran seragam), lalu CSS masing-masing komponen -->
     <link rel="stylesheet" href="global.css" />
+    <!-- Palet warna, ukuran wadah, tombol, lencana -->
     <link rel="stylesheet" href="navbar.css" />
+    <!-- Navbar -->
+    <link rel="stylesheet" href="reset-data.css" />
+    <!-- Tombol Reset data -->
     <link rel="stylesheet" href="header.css" />
+    <!-- Kartu header (hero) -->
     <link rel="stylesheet" href="4bagian.css" />
+    <!-- 4 kartu ringkasan (juga dipakai di Rekap) -->
     <link rel="stylesheet" href="alur_produksi.css" />
+    <!-- Alur produksi -->
+    <link rel="stylesheet" href="tambah-konten-baru.css" />
+    <!-- Tombol + Konten baru -->
+    <link rel="stylesheet" href="platform.css" />
+    <!-- Filter platform/deadline/status -->
+    <link rel="stylesheet" href="papan_produksi.css" />
+    <!-- Papan produksi (kanban) -->
+    <link rel="stylesheet" href="TambahEndorsment.css" />
+    <!-- Modal form (dipakai konten & endorsement) -->
+    <link rel="stylesheet" href="Endorsement.css" />
+    <!-- Daftar endorsement -->
+    <link rel="stylesheet" href="judul-kartu-ringkasan.css" />
+    <!-- Judul + kartu Rekap -->
+    <link rel="stylesheet" href="perbulan.css" />
+    <!-- Grafik per bulan -->
+    <link rel="stylesheet" href="brand.css" />
+    <!-- Grafik per brand -->
     <link rel="stylesheet" href="footer.css" />
+    <!-- Footer -->
   </head>
   <body>
-    <!-- Wadah untuk masing-masing komponen -->
-    <div id="navbar"></div>
-    <div id="header"></div>
-    <div id="empat-bagian"></div>
-    <div id="alur-produksi"></div>
+    <!-- Seluruh isi yang tampil di layar -->
+
+    <!-- Baris atas: navbar + tombol Reset data -->
+    <div class="bar-atas">
+      <!-- Pembungkus sejajar (lebar maksimum sama dengan bagian lain) -->
+      <div id="navbar"></div>
+      <!-- Wadah navbar (dari navbar.html) -->
+      <div id="reset-data"></div>
+      <!-- Wadah tombol reset (dari reset-data.html) -->
+    </div>
+    <!-- Akhir baris atas -->
+
+    <!-- ===== HALAMAN 1: BERANDA ===== -->
+    <div class="view" data-view="beranda">
+      <!-- Halaman yang tampil saat menu Beranda aktif -->
+      <div id="header"></div>
+      <!-- Kartu header -->
+      <div id="empat-bagian"></div>
+      <!-- 4 kartu ringkasan -->
+      <div id="alur-produksi"></div>
+      <!-- Alur produksi -->
+    </div>
+    <!-- Akhir halaman Beranda -->
+
+    <!-- ===== HALAMAN 2: KELOLA KONTEN ===== -->
+    <div class="view" data-view="kelola">
+      <!-- Halaman yang tampil saat menu Kelola Konten aktif -->
+      <div id="tambah-konten"></div>
+      <!-- Judul "Papan produksi" + tombol + modal konten -->
+      <div id="platform"></div>
+      <!-- Filter platform / deadline / status -->
+      <div id="papan-produksi"></div>
+      <!-- Papan kanban -->
+      <div id="tambah-endorsement"></div>
+      <!-- Judul "Endorsement" + tombol + modal endorsement -->
+      <div id="endorsement-list"></div>
+      <!-- Daftar endorsement -->
+    </div>
+    <!-- Akhir halaman Kelola Konten -->
+
+    <!-- ===== HALAMAN 3: REKAP DAN DATA ===== -->
+    <div class="view" data-view="rekap">
+      <!-- Halaman yang tampil saat menu Rekap dan Data aktif -->
+      <div id="rekap-judul"></div>
+      <!-- Judul + 2 kartu rekap -->
+      <div class="rekap-grid">
+        <!-- Dua grafik berdampingan -->
+        <div id="perbulan"></div>
+        <!-- Grafik per bulan -->
+        <div id="brand"></div>
+        <!-- Grafik per brand -->
+      </div>
+      <!-- Akhir dua grafik -->
+    </div>
+    <!-- Akhir halaman Rekap -->
+
     <div id="footer"></div>
+    <!-- Footer (tampil di semua halaman) -->
 
-    <script>
-      async function loadPart(id, file) {
-        const res = await fetch(file);
-        const html = await res.text();
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        document.getElementById(id).innerHTML = doc.body.innerHTML;
-      }
-
-      loadPart("navbar", "navbar.html");
-      loadPart("header", "header.html");
-      loadPart("empat-bagian", "4bagian.html");
-      loadPart("alur-produksi", "alur_produksi.html");
-      loadPart("footer", "footer.html");
-    </script>
+    <!-- JavaScript dipisah per fitur. URUTAN PENTING: file data dulu, app.js paling akhir -->
+    <script src="penyimpanan_data-dan_Tanggal.js"></script>
+    <!-- Data + fungsi tanggal/format (dipakai semua fitur) -->
+    <script src="navbar.js"></script>
+    <!-- Pindah halaman -->
+    <script src="reset-data.js"></script>
+    <!-- Tombol Reset data -->
+    <script src="header.js"></script>
+    <!-- Tombol di header -->
+    <script src="4bagian.js"></script>
+    <!-- 4 kartu ringkasan -->
+    <script src="alur_produksi.js"></script>
+    <!-- Angka Alur produksi -->
+    <script src="platform.js"></script>
+    <!-- Filter papan -->
+    <script src="papan_produksi.js"></script>
+    <!-- Papan kanban -->
+    <script src="tambah-konten-baru.js"></script>
+    <!-- Modal tambah/ubah konten -->
+    <script src="TambahEndorsment.js"></script>
+    <!-- Modal tambah/ubah endorsement -->
+    <script src="EndorsementList.js"></script>
+    <!-- Daftar endorsement -->
+    <script src="judul-kartu-ringkasan.js"></script>
+    <!-- Kartu rekap -->
+    <script src="perbulan.js"></script>
+    <!-- Grafik per bulan -->
+    <script src="brand.js"></script>
+    <!-- Grafik per brand -->
+    <script src="footer.js"></script>
+    <!-- Footer -->
+    <script src="app.js"></script>
+    <!-- Memuat potongan HTML lalu menyalakan semua fitur -->
   </body>
+  <!-- Akhir body -->
 </html>
+<!-- Akhir dokumen -->

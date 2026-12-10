@@ -1,32 +1,19 @@
-const badge = document.getElementById("badge");
-const btnReset = document.getElementById("btnReset");
-const btnTambah = document.getElementById("btnTambah");
+/* ===== RESET DATA =====
+   Tombol "Reset data": menghapus SEMUA konten dan endorsement setelah pengguna yakin.
+*/
 
-let jumlah = 3;
-
-function perbaruiBadge() {
-  badge.textContent = jumlah;
-
-  // Sembunyikan badge jika data kosong
-  badge.style.display = jumlah === 0 ? "none" : "flex";
-
-  // Jalankan animasi
-  badge.classList.remove("berubah");
-  void badge.offsetWidth; // memicu ulang animasi
-  badge.classList.add("berubah");
+// Menghapus semua data.
+function resetData() {
+  const yakin = confirm(
+    "Semua konten dan endorsement akan dihapus dan tidak bisa dikembalikan. Yakin ingin mereset data?",
+  ); // kotak tanya Ya/Batal
+  if (!yakin) return; // jika Batal, berhenti
+  S = { konten: [], endo: [] }; // kosongkan data
+  simpanDanPerbarui(); // simpan data kosong lalu perbarui layar
 }
 
-btnReset.addEventListener("click", function () {
-  if (jumlah === 0) return;
-
-  const yakin = confirm("Yakin ingin mereset data?");
-  if (yakin) {
-    jumlah = 0;
-    perbaruiBadge();
-  }
-});
-
-btnTambah.addEventListener("click", function () {
-  jumlah++;
-  perbaruiBadge();
-});
+// Dipanggil sekali oleh app.js.
+function mulaiResetData() {
+  const tombol = document.getElementById("btnReset"); // ambil tombol reset
+  tombol.addEventListener("click", resetData); // saat diklik -> jalankan resetData
+}

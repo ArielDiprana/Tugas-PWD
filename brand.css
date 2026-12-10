@@ -1,94 +1,60 @@
-:root {
-  /* Palet dari desain Content planner */
-  --navy: #1b2650;
-  --indigo: #2e3a74;
-  --gray: #9a9a9a;
-  --page-bg: #f0f2f8;
-  --surface: #ffffff;
-  --track: #e8eaf2;
-  --text: #1b2650;
-  --muted: #5d6585;
+/* ===== GRAFIK PER BRAND =====
+   Nama class diawali "brand-" supaya tidak bentrok dengan grafik per bulan. */
+.brand-card {
+  padding: 24px; /* ruang dalam kartu */
+  background: #fff; /* latar putih */
+  border: 1px solid var(--c-line); /* garis tepi */
+  border-radius: 22px; /* sudut membulat */
 }
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: var(--page-bg);
-  font-family:
-    "Plus Jakarta Sans",
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
-  color: var(--text);
-}
-
-.chart-card {
-  width: 100%;
-  max-width: 320px;
-  padding: 16px 16px 20px;
-  background: var(--surface);
-  border: 1.5px solid var(--navy);
-  border-radius: 14px;
-}
-
-.chart-title {
-  margin: 0 0 14px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.bar-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.brand-title {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--c-navy);
+} /* judul "Per brand" */
+.brand-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-
-.bar-row-head {
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+} /* daftar brand ke bawah */
+.brand-row-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  gap: 10px;
   margin-bottom: 6px;
-  font-size: 11px;
-}
-
-.bar-label {
-  color: var(--muted);
-  font-weight: 500;
-}
-.bar-value {
-  color: var(--navy);
+  font-size: 0.78rem;
+} /* nama kiri, nominal kanan */
+.brand-label {
+  color: var(--c-muted);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+} /* nama brand */
+.brand-value {
+  color: var(--c-navy);
   font-weight: 700;
-}
-
-.bar-track {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--track);
+  white-space: nowrap;
+} /* nominal */
+.brand-track {
+  height: 8px;
+  background: var(--c-soft);
+  border-radius: var(--radius-pill);
   overflow: hidden;
-}
-
-.bar-fill {
+} /* jalur abu di belakang batang */
+.brand-fill {
   height: 100%;
-  width: 0;
-  border-radius: 999px;
-  background: var(--bar-color);
-  transition: width 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
+  border-radius: var(--radius-pill);
+  transition: width 0.6s ease;
+} /* batang berwarna (warna & lebar dari JS) */
+.brand-kosong {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--c-muted);
+} /* pesan saat belum ada data */
 @media (prefers-reduced-motion: reduce) {
-  .bar-fill {
+  .brand-fill {
     transition: none;
-  }
+  } /* matikan animasi bila pengguna memintanya */
 }

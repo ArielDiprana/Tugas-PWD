@@ -1,55 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rekap &amp; Data - Content planner</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rekap &amp; Data - Content planner</title>
 
-  <!-- Font sama seperti halaman Beranda -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font sama seperti halaman Beranda -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="stylesheet" href="judul-kartu-ringkasan.css">
-</head>
-<body>
+    <link rel="stylesheet" href="judul-kartu-ringkasan.css" />
+  </head>
+  <body>
+    <main class="page">
+      <!-- Pembungkus judul + kartu rekap -->
+      <header class="page-head">
+        <!-- Judul halaman + deskripsi singkat -->
+        <h1>Rekap &amp; Data</h1>
+        <!-- Judul halaman Rekap -->
+        <p>pemasukan per bulan dan per brand</p>
+        <!-- Deskripsi di samping judul -->
+      </header>
+      <!-- Akhir judul -->
 
-  <main class="page">
+      <!-- Kartu rekap memakai gaya kartu yang SAMA dengan Beranda (4bagian.css), supaya tampilan seragam -->
+      <section class="stats stats--dua" aria-label="Ringkasan pemasukan">
+        <!-- Grid 2 kartu (stats--dua = 2 kolom) -->
+        <article class="card card--lunas">
+          <!-- Kartu 1: warna navy -->
+          <span class="card__icon"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12.5l5 5L20 6.5" /></svg
+          ></span>
+          <!-- Ikon centang -->
+          <div class="card__info">
+            <!-- Wadah label + angka -->
+            <p class="card__label">Pemasukan lunas</p>
+            <!-- Judul kartu -->
+            <p class="card__value">
+              <span class="card__rp">Rp</span> <span id="lunas">0</span>
+            </p>
+            <!-- Angka; id="lunas" diisi scriptt-judul.js -->
+          </div>
+          <!-- Akhir wadah info -->
+          <svg class="icon card__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12.5l5 5L20 6.5" />
+          </svg>
+          <!-- Ikon besar samar -->
+        </article>
+        <!-- Akhir kartu 1 -->
 
-    <!-- ANGGOTA 1: Judul halaman + deskripsi -->
-    <header class="page-head">
-      <h1>Rekap &amp; Data</h1>
-      <p>pemasukan per bulan dan per brand</p>
-    </header>
-
-    <!-- ANGGOTA 1: Kartu ringkasan -->
-    <section class="stats" aria-label="Ringkasan pemasukan">
-
-      <!-- Kartu 1: Pemasukan lunas -->
-      <article class="stat stat-lunas">
-        <div class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-        </div>
-        <p class="stat-label">Pemasukan lunas</p>
-        <p class="stat-value" id="lunas">Rp 0</p>
-        <svg class="stat-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
-      </article>
-
-      <!-- Kartu 2: Menunggu pembayaran -->
-      <article class="stat stat-pending">
-        <div class="stat-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        </div>
-        <p class="stat-label">Menunggu pembayaran</p>
-        <p class="stat-value" id="pending">Rp 0</p>
-        <svg class="stat-bg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      </article>
-
-    </section>
-
-  </main>
-
-  <script src="data.js"></script>
-  <script src="kode-judul.js"></script>
-</body>
+        <article class="card card--belum">
+          <!-- Kartu 2: warna abu -->
+          <span class="card__icon"
+            ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" /></svg
+          ></span>
+          <!-- Ikon jam -->
+          <div class="card__info">
+            <!-- Wadah label + angka -->
+            <p class="card__label">Menunggu pembayaran</p>
+            <!-- Judul kartu -->
+            <p class="card__value">
+              <span class="card__rp">Rp</span> <span id="pending">0</span>
+            </p>
+            <!-- Angka; id="pending" diisi scriptt-judul.js -->
+          </div>
+          <!-- Akhir wadah info -->
+          <svg class="icon card__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <!-- Ikon besar samar -->
+        </article>
+        <!-- Akhir kartu 2 -->
+      </section>
+      <!-- Akhir grid kartu -->
+    </main>
+    <!-- Akhir pembungkus -->
+    <script src="scriptt-judul.js"></script>
+    <!-- Diisi lewat index.html, baris ini hanya untuk membuka file sendirian -->
+  </body>
 </html>

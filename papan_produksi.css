@@ -1,194 +1,92 @@
-/* =====================================================================
-   DOKUMENTASI CSS (versi tanpa navbar)
-   Daftar isi:
-     1. Variabel warna & ukuran
-     2. Dasar
-     3. Judul halaman
-     4. Papan kanban
-     5. Kartu konten
-     6. Responsif
-   Ubah warna tema cukup di bagian 1 (:root).
-   ===================================================================== */
-
-/* ---------- 1. VARIABEL WARNA & UKURAN ---------- */
-:root {
-  --navy: #1b1f4b;
-  --latar: #f2f1fb;
-  --kolom: #ebe9fb;
-  --putih: #ffffff;
-  --garis: #d9d6ee;
-  --teks-lembut: #6b6c8a;
-
-  --ide: #8b5cf6;
-  --video: #22b8cf;
-  --editing: #ef476f;
-  --tayang: #22a45d;
-
-  --radius: 14px;
-  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-}
-
-/* ---------- 2. DASAR ---------- */
-* {
-  box-sizing: border-box;
-  margin: 0;
-}
-body {
-  font-family: var(--font);
-  background: var(--latar);
-  color: var(--navy);
-  padding: 24px 20px;
-}
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-:focus-visible {
-  outline: 3px solid #4a7de0;
-  outline-offset: 2px;
-}
-
-/* ---------- 3. JUDUL HALAMAN ---------- */
+/* ===== PAPAN PRODUKSI (kanban) ===== */
 .halaman {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.halaman h1 {
-  font-size: 22px;
-  margin-bottom: 4px;
-}
-.halaman .sub {
-  color: var(--teks-lembut);
-  font-size: 14px;
-  margin-bottom: 18px;
+  max-width: var(--container-max); /* lebar maksimum sama dengan bagian lain */
+  margin: 16px auto 0; /* rata tengah + jarak dari filter */
 }
 
-/* ---------- 4. PAPAN KANBAN ---------- */
 .papan {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(220px, 1fr));
-  gap: 18px;
-  overflow-x: auto;
-  padding-bottom: 8px;
+  display: grid; /* pakai CSS Grid */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 kolom sama lebar */
+  gap: 16px; /* jarak antar kolom */
 }
 .kolom {
-  background: var(--kolom);
-  border-radius: var(--radius);
-  border-top: 4px solid var(--warna);
-  padding: 14px;
-  min-height: 280px;
+  min-width: 0; /* kolom boleh menyusut */
+  min-height: 200px; /* tinggi minimum meski kosong */
+  padding: 14px; /* ruang dalam */
+  background: var(--c-soft); /* latar kolom */
+  border-top: 4px solid var(--warna, var(--c-navy)); /* garis warna di atas kolom */
+  border-radius: 18px; /* sudut membulat */
 }
+/* Warna garis atas kolom: satu keluarga biru-abu, sama dengan nomor Alur produksi */
 .kolom[data-tahap="ide"] {
-  --warna: var(--ide);
-}
-.kolom[data-tahap="video"] {
-  --warna: var(--video);
-}
+  --warna: var(--c-navy);
+} /* kolom Ide */
+.kolom[data-tahap="take-video"] {
+  --warna: var(--c-grey);
+} /* kolom Take Video */
 .kolom[data-tahap="editing"] {
-  --warna: var(--editing);
-}
+  --warna: var(--c-blue);
+} /* kolom Editing */
 .kolom[data-tahap="tayang"] {
-  --warna: var(--tayang);
-}
+  --warna: #6d7aa8;
+} /* kolom Tayang */
 
 .kolom-judul {
-  display: flex;
-  justify-content: space-between;
-  font-weight: 700;
-  font-size: 15px;
-  margin-bottom: 12px;
+  display: flex; /* nama tahap kiri, jumlah kanan */
+  justify-content: space-between; /* pisahkan ke dua sisi */
+  margin: 0 0 12px; /* jarak ke kartu */
+  font-size: 0.95rem; /* ukuran judul kolom */
+  font-weight: 800; /* sangat tebal */
 }
 .kolom-isi {
   display: grid;
   gap: 12px;
-}
+} /* kartu tersusun ke bawah */
 .kosong {
-  font-size: 13px;
-  color: var(--teks-lembut);
-  padding: 8px 2px;
-}
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--c-muted);
+} /* pesan "Belum ada konten." */
 
-/* ---------- 5. KARTU KONTEN ---------- */
 .kartu {
-  background: var(--putih);
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 1px 3px rgba(27, 31, 75, 0.08);
+  padding: 14px; /* ruang dalam kartu */
+  background: #fff; /* latar putih */
+  border: 1px solid var(--c-line); /* garis tepi */
+  border-radius: 14px; /* sudut membulat */
 }
 .judul {
-  font-weight: 700;
-  font-size: 15px;
-  margin-bottom: 8px;
+  margin: 0 0 8px; /* jarak ke baris bawah */
+  padding-bottom: 8px; /* ruang sebelum garis */
+  border-bottom: 1px solid var(--c-line); /* garis pemisah di bawah judul */
+  font-size: 0.92rem; /* ukuran judul kartu */
+  font-weight: 700; /* tebal */
+  overflow-wrap: anywhere; /* judul panjang boleh patah */
 }
 .baris {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-}
+} /* lencana platform kiri, sisa hari kanan */
 .aksi {
   display: flex;
-  gap: 8px;
-  margin-top: 12px;
   flex-wrap: wrap;
-}
+  gap: 6px;
+  margin-top: 12px;
+} /* deretan tombol di kartu */
+.aksi-sisi {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+} /* tombol Ubah & Hapus rata kanan */
 
-/* Lencana platform */
-.platform {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-.platform.tiktok {
-  background: #d3f3f8;
-  color: #0b7285;
-}
-.platform.reels {
-  background: #ffdbe8;
-  color: #c2255c;
-}
-
-/* Lencana sisa hari (class dipasang otomatis oleh script.js) */
-.sisa {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-}
-.sisa.aman {
-  background: #e4e3f1;
-  color: #5c5d80;
-} /* lebih dari 7 hari */
-.sisa.dekat {
-  background: #fff0b3;
-  color: #a66300;
-} /* 2-7 hari */
-.sisa.mendesak {
-  background: #ffe0e5;
-  color: #c92a3f;
-} /* besok / terlambat */
-.sisa.tayang {
-  background: #d6f5e3;
-  color: #1c7c47;
-} /* sudah tayang */
-
-/* Tombol Maju / Mundur */
-.btn-geser {
-  border: 1px solid var(--garis);
-  background: var(--putih);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 13px;
-  color: var(--navy);
-}
-.btn-geser:hover {
-  background: var(--latar);
-}
-
-/* ---------- 6. RESPONSIF ---------- */
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
   .papan {
-    grid-template-columns: repeat(4, 240px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
+} /* tablet: 2 kolom */
+@media (max-width: 600px) {
+  .papan {
+    grid-template-columns: 1fr;
+  }
+} /* HP: 1 kolom */

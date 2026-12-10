@@ -2,15 +2,15 @@
 
 /* Kartu putih besar yang membungkus judul dan semua tahap */
 .alur {
-  --navy: #1b2545;         /* warna utama: judul, nomor 1, badge jumlah */
-  --navy-sedang: #2e3d78;  /* nomor tahap 3 (Editing) */
-  --abu-nomor: #8c8c8c;    /* nomor tahap 2 (Take video) */
-  --abu-teks: #6b7385;     /* keterangan singkat */
-  --kartu: #e8eaf1;        /* latar kartu tahap */
-  --garis: #dfe2ea;        /* garis tepi & pemisah */
+  --navy: var(--c-navy); /* warna utama: judul, nomor 1, badge jumlah */
+  --navy-sedang: var(--c-blue); /* nomor tahap 3 (Editing) */
+  --abu-nomor: var(--c-grey); /* nomor tahap 2 (Take video) */
+  --abu-teks: var(--c-muted); /* keterangan singkat */
+  --kartu: var(--c-soft); /* latar kartu tahap */
+  --garis: var(--c-line); /* garis tepi & pemisah */
   --putih: #ffffff;
 
-  max-width: var(--container-max, 1200px);   /* seragam dengan komponen lain */
+  max-width: var(--container-max, 1200px); /* seragam dengan komponen lain */
   margin: var(--section-gap, 24px) auto 0; /* rata tengah + jarak antarbagian */
   padding: 20px 22px 24px;
   background: var(--putih);
@@ -31,34 +31,35 @@
 
 /* Daftar tahap: grid 4 kolom sama lebar */
 .alur__daftar {
-  list-style: none;    /* hilangkan nomor bawaan <ol> */
+  list-style: none; /* hilangkan nomor bawaan <ol> */
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));  /* minmax(0,1fr) = kolom boleh menyusut, tidak mendorong keluar kotak */
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  ); /* minmax(0,1fr) = kolom boleh menyusut, tidak mendorong keluar kotak */
   gap: 14px;
 }
 
+/* 4. KARTU TAHAP */
 
-
-   /* 4. KARTU TAHAP */
-   
 .tahap {
   display: flex;
-  align-items: center;  /* sejajarkan isi secara vertikal */
+  align-items: center; /* sejajarkan isi secara vertikal */
   gap: 14px;
   padding: 16px 18px;
   background: var(--kartu);
   border: 1px solid var(--garis);
   border-radius: 18px;
-  min-width: 0;         /* kartu boleh menyusut mengikuti kolom grid */
+  min-width: 0; /* kartu boleh menyusut mengikuti kolom grid */
 }
 
 /* Lingkaran nomor urut (warna dasar = navy) */
 .tahap__nomor {
-  flex: none;           /* ukuran tetap, tidak ikut menyusut */
+  flex: none; /* ukuran tetap, tidak ikut menyusut */
   display: grid;
-  place-items: center;  /* angka tepat di tengah lingkaran */
+  place-items: center; /* angka tepat di tengah lingkaran */
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -71,7 +72,7 @@
 /* Area teks mengambil sisa ruang di antara nomor dan badge */
 .tahap__teks {
   flex: 1;
-  min-width: 0;         /* wajib agar text-overflow pada keterangan bekerja */
+  min-width: 0; /* wajib agar text-overflow pada keterangan bekerja */
 }
 
 .tahap__nama {
@@ -102,16 +103,17 @@
   font-weight: 700;
 }
 
+/* 5. WARNA NOMOR PER TAHAP (MODIFIER) */
 
-
-   /* 5. WARNA NOMOR PER TAHAP (MODIFIER) */
-  
-   
 /* Tahap 2: abu-abu */
-.tahap--take .tahap__nomor { background: var(--abu-nomor); }
+.tahap--take .tahap__nomor {
+  background: var(--abu-nomor);
+}
 
 /* Tahap 3: biru sedang */
-.tahap--editing .tahap__nomor { background: var(--navy-sedang); }
+.tahap--editing .tahap__nomor {
+  background: var(--navy-sedang);
+}
 
 /* Tahap 4: putih dengan bingkai navy */
 .tahap--tayang .tahap__nomor {
@@ -120,16 +122,18 @@
   border: 2px solid var(--navy);
 }
 
+/* 6. RESPONSIF */
 
-
-   /* 6. RESPONSIF */
-  
 /* Layar sedang (tablet): 2 kolom */
 @media (max-width: 1100px) {
-  .alur__daftar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alur__daftar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Layar kecil (ponsel): 1 kolom */
 @media (max-width: 600px) {
-  .alur__daftar { grid-template-columns: 1fr; }
+  .alur__daftar {
+    grid-template-columns: 1fr;
+  }
 }
